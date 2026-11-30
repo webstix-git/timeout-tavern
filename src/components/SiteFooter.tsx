@@ -99,9 +99,9 @@ export default function SiteFooter() {
                 </svg>
               </a>
             </div>
-            <a className="display footer-hashtag" href="/#getschmittfaced">
+            <Link className="display footer-hashtag" href="/#getschmittfaced">
               #getschmittfaced
-            </a>
+            </Link>
           </div>
 
           <div className="footer-col footer-visit">
