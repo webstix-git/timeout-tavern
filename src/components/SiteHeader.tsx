@@ -1,0 +1,270 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useState } from "react";
+import PhoneIcon from "@/components/PhoneIcon";
+import {
+  IMAGES,
+  NAV_GROUPS,
+  NAV_LABELS,
+  ORDER_URL,
+  ROUTES,
+  type RouteKey,
+} from "@/data/content";
+
+function pathMatches(pathname: string, key: RouteKey) {
+  const href = ROUTES[key];
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function IconEmail() {
+  return (
+    <svg className="utility-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"
+      />
+    </svg>
+  );
+}
+
+function IconClock() {
+  return (
+    <svg className="utility-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11h-4V7h2v4h2v2z"
+      />
+    </svg>
+  );
+}
+
+function IconGift() {
+  return (
+    <svg className="utility-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M20 7h-2.2c.1-.3.2-.6.2-1 0-1.7-1.3-3-3-3-1.1 0-2 .5-2.5 1.4C12 3.5 11.1 3 10 3 8.3 3 7 4.3 7 6c0 .4.1.7.2 1H5c-1.1 0-2 .9-2 2v3h19V9c0-1.1-.9-2-2-2zM10 5c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1zm5 0c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1zM3 20c0 1.1.9 2 2 2h6v-8H3v6zm10 2h6c1.1 0 2-.9 2-2v-6h-8v8z"
+      />
+    </svg>
+  );
+}
+
+export default function SiteHeader() {
+  const pathname = usePathname();
+  const panelId = useId();
+  const [openNav, setOpenNav] = useState<RouteKey | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<RouteKey | null>(null);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setMobileExpanded(null);
+    setOpenNav(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
+
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setMobileExpanded(null);
+  };
+
+  return (
+    <>
+      <div className="utility-bar">
+        <div className="wrap">
+          <div className="utility-left">
+            <a className="utility-item" href="tel:5078954239">
+              <PhoneIcon className="utility-icon" />
+              <span>(507) 895-4239</span>
+            </a>
+            <a className="utility-item utility-item--email" href="mailto:hailey@schmittystimeout.com">
+              <IconEmail />
+              <span>hailey@schmittystimeout.com</span>
+            </a>
+          </div>
+          <div className="utility-right">
+            <span className="utility-item utility-item--hours">
+              <IconClock />
+              <span>Open every day at 11 AM</span>
+            </span>
+            <Link href="/gifts" className="utility-item accent">
+              <IconGift />
+              <span>Gift Cards</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <header className={`site-header${mobileOpen ? " is-mobile-open" : ""}`}>
+        <div className="wrap">
+          <Link href="/" className="logo" aria-label="TimeOut Tavern home">
+            <img src={IMAGES.logo} alt="TimeOut Tavern, Est. 2014, La Crescent, MN" />
+          </Link>
+
+          <nav className="site-nav site-nav-groups site-nav--desktop" aria-label="Primary">
+            {NAV_GROUPS.map((g) => {
+              const on = pathMatches(pathname, g.key) || g.kids.some((k) => pathMatches(pathname, k));
+              const open = g.kids.length > 0 && openNav === g.key;
+              return (
+                <div
+                  key={g.key}
+                  className="nav-group"
+                  onMouseEnter={() => setOpenNav(g.key)}
+                  onMouseLeave={() => setOpenNav(null)}
+                >
+                  <Link href={ROUTES[g.key]} className={on ? "active" : undefined}>
+                    <span>{g.label}</span>
+                    {g.kids.length > 0 ? <span className="nav-caret" aria-hidden>▾</span> : null}
+                  </Link>
+                  {open ? (
+                    <div className="nav-dropdown-wrap">
+                      <div className="nav-dropdown">
+                        {g.kids.map((c) => {
+                          const childOn = pathMatches(pathname, c);
+                          return (
+                            <Link
+                              key={c}
+                              href={ROUTES[c]}
+                              className={childOn ? "active" : undefined}
+                              onClick={() => setOpenNav(null)}
+                            >
+                              {NAV_LABELS[c]}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </nav>
+
+          <div className="site-header-actions">
+            <a className="btn btn-green site-header-order" href={ORDER_URL} target="_blank" rel="noreferrer">
+              Order Online
+            </a>
+            <button
+              type="button"
+              className="nav-toggle"
+              aria-expanded={mobileOpen}
+              aria-controls={panelId}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMobileOpen((v) => !v)}
+            >
+              <span className="nav-toggle-bars" aria-hidden>
+                <span />
+                <span />
+                <span />
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          id={panelId}
+          className={`mobile-nav-panel${mobileOpen ? " is-open" : ""}`}
+          hidden={!mobileOpen}
+        >
+          <nav className="mobile-nav" aria-label="Mobile primary">
+            {NAV_GROUPS.map((g) => {
+              const on = pathMatches(pathname, g.key) || g.kids.some((k) => pathMatches(pathname, k));
+              const hasKids = g.kids.length > 0;
+              const expanded = hasKids && mobileExpanded === g.key;
+
+              if (!hasKids) {
+                return (
+                  <Link
+                    key={g.key}
+                    href={ROUTES[g.key]}
+                    className={`mobile-nav-link${on ? " active" : ""}`}
+                    onClick={closeMobile}
+                  >
+                    {g.label}
+                  </Link>
+                );
+              }
+
+              return (
+                <div key={g.key} className={`mobile-nav-group${expanded ? " is-open" : ""}`}>
+                  <div className="mobile-nav-group-row">
+                    <Link
+                      href={ROUTES[g.key]}
+                      className={`mobile-nav-link${on ? " active" : ""}`}
+                      onClick={closeMobile}
+                    >
+                      {g.label}
+                    </Link>
+                    <button
+                      type="button"
+                      className="mobile-nav-expand"
+                      aria-expanded={expanded}
+                      aria-label={`${expanded ? "Collapse" : "Expand"} ${g.label} submenu`}
+                      onClick={() => setMobileExpanded(expanded ? null : g.key)}
+                    >
+                      <span aria-hidden>{expanded ? "−" : "+"}</span>
+                    </button>
+                  </div>
+                  {expanded ? (
+                    <div className="mobile-nav-sub">
+                      {g.kids.map((c) => {
+                        const childOn = pathMatches(pathname, c);
+                        return (
+                          <Link
+                            key={c}
+                            href={ROUTES[c]}
+                            className={`mobile-nav-sublink${childOn ? " active" : ""}`}
+                            onClick={closeMobile}
+                          >
+                            {NAV_LABELS[c]}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+            <a
+              className="btn btn-green mobile-nav-order"
+              href={ORDER_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={closeMobile}
+            >
+              Order Online
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      {mobileOpen ? (
+        <button
+          type="button"
+          className="mobile-nav-backdrop"
+          aria-label="Close menu"
+          onClick={closeMobile}
+        />
+      ) : null}
+    </>
+  );
+}
