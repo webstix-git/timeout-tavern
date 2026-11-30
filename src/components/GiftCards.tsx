@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { IMAGES, ORDER_URL } from "@/data/content";
+import { GIFT_CARDS_URL, IMAGES } from "@/data/content";
 
 const AMOUNTS = [25, 50, 75, 100, 150];
 
@@ -90,7 +90,7 @@ export default function GiftCards() {
         </div>
         <a
           className="btn btn-green"
-          href={ORDER_URL}
+          href={GIFT_CARDS_URL}
           target="_blank"
           rel="noreferrer"
           style={{ marginTop: 26, fontSize: 15, padding: "17px 28px" }}

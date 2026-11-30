@@ -73,6 +73,9 @@ const CBG = "crispy, grilled, or blackened";
 export const ORDER_URL =
   "https://order.toasttab.com/online/schmitty-s-timeout-tavern-444-n-chestnut-st";
 
+export const GIFT_CARDS_URL =
+  "https://order.toasttab.com/egiftcards/schmitty-s-timeout-tavern-444-n-chestnut-st";
+
 export const ROUTES = {
   home: "/",
   aboutus: "/about",
