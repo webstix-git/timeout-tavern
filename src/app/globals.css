@@ -5685,8 +5685,8 @@ a.contact-info-item:hover .contact-info-icon {
   }
 }
 
-@media (max-width: 980px) {
-  /* Fixed on mobile so the hamburger stays reachable at any scroll depth. */
+@media (max-width: 1024px) {
+  /* Hamburger + fixed chrome once the desktop nav starts to crowd. */
   .site-top {
     position: fixed;
     top: 0;
