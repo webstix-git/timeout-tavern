@@ -207,6 +207,7 @@ export default function SiteFooter() {
             <span>© 2026 Schmitty&apos;s TimeOut Tavern. All rights reserved.</span>
           </div>
           <nav className="footer-legal" aria-label="Site tools">
+            <Link href={ROUTES.reviews}>{NAV_LABELS.reviews}</Link>
             <Link href={ROUTES.sitemap}>Sitemap</Link>
             <Link href={ROUTES.serviceIndex}>{NAV_LABELS.serviceIndex}</Link>
             <Link href={ROUTES.privacy}>Privacy Policy</Link>

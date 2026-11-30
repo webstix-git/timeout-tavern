@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import SiteBreadcrumb from "@/components/SiteBreadcrumb";
-import { MENU, ORDER_URL, type MenuSection } from "@/data/content";
+import { MENU, ORDER_URL, ROUTES, type MenuSection } from "@/data/content";
 
 const MENU_DOWNLOADS = [
   { href: "/assets/TimeOut-Tavern-Menu-Front.jpg", name: "TimeOut-Tavern-Menu-Front.jpg" },
@@ -83,10 +83,20 @@ function MenuSectionCard({ section }: { section: MenuSection }) {
               <h2 className="display menu-card-title">{section.title}</h2>
               {section.tag ? <span className="menu-card-tag">{section.tag}</span> : null}
             </div>
+            {section.img ? (
+              <div className="menu-card-strip">
+                <img src={section.img} alt="" loading="lazy" />
+              </div>
+            ) : null}
             {section.note ? <div className="menu-card-note">{section.note}</div> : null}
           </>
         ) : (
           <>
+            {section.img ? (
+              <div className="menu-card-strip">
+                <img src={section.img} alt="" loading="lazy" />
+              </div>
+            ) : null}
             {section.tag ? (
               <div className={`menu-card-banner-tag${isSauces ? " menu-sauces-tag" : ""}`}>
                 {section.tag}
@@ -573,6 +583,19 @@ export default function MenuView({ sections, hero, links }: MenuViewProps = {}) 
             <div className="menu-closing">
               <div className="display menu-closing-title">Ask about our current specials!</div>
               <div className="menu-closing-note">Ask your server about our dessert options</div>
+              <Link href={ROUTES.drinks} className="menu-closing-drinks">
+                <span className="menu-closing-drinks-media" aria-hidden="true">
+                  <img src="/assets/web/bloody-bar.jpg" alt="" loading="lazy" />
+                </span>
+                <span className="menu-closing-drinks-copy">
+                  <span className="menu-closing-drinks-eyebrow">From the bar</span>
+                  <span className="display menu-closing-drinks-title">Cocktails &amp; Spirits</span>
+                  <span className="menu-closing-drinks-lead">
+                    Bloody Marys, craft taps, margaritas, bourbon, and dirty sodas.
+                  </span>
+                </span>
+                <span className="menu-closing-drinks-action">View drinks →</span>
+              </Link>
               <div className="menu-closing-memorial">
                 • This menu is in honor &amp; loving memory of Hayden Beach •
               </div>

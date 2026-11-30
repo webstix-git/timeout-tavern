@@ -92,24 +92,24 @@ export default function SiteHeader() {
       <div className="utility-bar">
         <div className="wrap">
           <div className="utility-left">
-            <a className="utility-item" href="tel:5078954239">
-              <PhoneIcon className="utility-icon" />
-              <span>(507) 895-4239</span>
-            </a>
             <a className="utility-item utility-item--email" href="mailto:hailey@schmittystimeout.com">
               <IconEmail />
               <span>hailey@schmittystimeout.com</span>
             </a>
-          </div>
-          <div className="utility-right">
             <span className="utility-item utility-item--hours">
               <IconClock />
               <span>Open every day at 11 AM</span>
             </span>
+          </div>
+          <div className="utility-right">
             <Link href="/gifts" className="utility-item accent">
               <IconGift />
               <span>Gift Cards</span>
             </Link>
+            <a className="utility-item" href="tel:5078954239">
+              <PhoneIcon className="utility-icon" />
+              <span>(507) 895-4239</span>
+            </a>
           </div>
         </div>
       </div>

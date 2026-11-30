@@ -138,6 +138,14 @@ export default function DrinksPageView() {
               <div className="drinks-bloody-extra">
                 Also on weekends: $5 Double Screwdrivers &amp; Screw-Ups
               </div>
+              <a
+                className="btn btn-green drinks-card-order"
+                href={ORDER_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Order Online
+              </a>
             </div>
           </div>
         </div>
@@ -171,6 +179,14 @@ export default function DrinksPageView() {
                         {dealLabel}
                       </div>
                     ) : null}
+                    <a
+                      className="btn btn-green drinks-card-order"
+                      href={ORDER_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Order Online
+                    </a>
                   </div>
                 </article>
               );
@@ -204,6 +220,14 @@ export default function DrinksPageView() {
               {springGroveNote ? (
                 <div className="drinks-sodas2-note">{springGroveNote}</div>
               ) : null}
+              <a
+                className="btn btn-green drinks-card-order drinks-card-order--on-dark"
+                href={ORDER_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Order Online
+              </a>
             </div>
           </div>
         </div>

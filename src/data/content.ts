@@ -93,6 +93,7 @@ export const ROUTES = {
   aiPolicy: "/ai-policy",
   serviceIndex: "/service-index",
   faq: "/faq",
+  reviews: "/reviews",
 } as const;
 
 export type RouteKey = keyof typeof ROUTES;
@@ -117,6 +118,7 @@ export const NAV_LABELS: Record<RouteKey, string> = {
   aiPolicy: "AI Policy",
   serviceIndex: "Service Index",
   faq: "FAQs",
+  reviews: "Google Reviews",
 };
 
 export const NAV_GROUPS: { key: RouteKey; label: string; kids: RouteKey[] }[] = [
@@ -125,6 +127,7 @@ export const NAV_GROUPS: { key: RouteKey; label: string; kids: RouteKey[] }[] = 
   { key: "menu", label: "Menus", kids: ["menu", "lunch", "dinner", "drinks", "specials"] },
   { key: "events", label: "Events", kids: ["events", "dining", "corporate", "catering"] },
   { key: "faq", label: "FAQs", kids: [] },
+  { key: "reviews", label: "Reviews", kids: [] },
   { key: "contact", label: "Contact Us", kids: [] },
 ];
 
@@ -198,7 +201,7 @@ export const MENU: MenuSection[] = [
     I('Bacon Mac & Cheese','9.5','Cheddar cheese, bacon, noodles, served with mac sauce'), I('Reuben','10','Corned beef, Swiss cheese, sauerkraut, and pickle, served with house Thousand Island'),
     I('Cordon Bleu','10','Grilled chicken, diced ham, Swiss cheese, served with stone ground mustard'), I('Jalapeno','9.5','Bacon, jalapeno, pepper jack, and cream cheese, served with sweet chili sauce'),
     I('Crab Rangoon','10','Crab meat, seasoned cream cheese, green onion, and garlic, served with sweet chili sauce'), I('Pickle Rolls','9.5','Pickle and pepper jack cheese, served with pickle sauce') ] },
-  { g:'wings', title:'Signature Wings', boxed:true, tag:'', note:'', img:"/assets/wings.jpg", feature:true, wings:true, items:[],
+  { g:'wings', title:'Signature Wings', boxed:true, tag:'', note:'', img:"/assets/wings-feature.jpg", feature:true, wings:true, items:[],
     qty:[
       { n:'05', boneless:'7.5', traditional:'8.5' },
       { n:'10', boneless:'11.5', traditional:'14.5' },
@@ -228,7 +231,7 @@ export const MENU: MenuSection[] = [
     { n:'Steak Quesadilla', p:'13.5', d:'Loaded with cheese, tomato, onions, and tri pepper mix. Served with a side of salsa and sour cream', s:'', x:'Add jalapenos, guacamole, queso, or black olives for 50¢ each', alt:'or Chicken | 12.5' } ] },
   { g:'fav', title:'Soup', tag:'always homemade', note:'', items:[
     { n:'Chili or Soup', p:'CUP | 5    BOWL | 6.5', d:'', s:'', x:'Add cheese, onions, jalapenos, or sour cream for .25 each' } ] },
-  { g:'flat', title:'Flatbreads', tag:'great for sharing', note:'Substitute cauliflower crust for $2', img:"/assets/web/reuben-flatbread.jpg", items:[
+  { g:'flat', title:'Flatbreads', tag:'great for sharing', note:'Substitute cauliflower crust for $2', img:"/assets/web/tatonka-flatbread-board.jpg", items:[
     I('Reuben','12.5','Swiss cheese base, sauerkraut, minced pickles, corned beef, TimeOut sauce drizzle'), I('Philly Cheesesteak','13','Cheese base, seasoned steak, green peppers, mushrooms, onion, queso drizzle'),
     I('Pesto Margherita','11','Pesto base, cherry tomatoes, and mozzarella pearls, drizzled with a balsamic glaze'), I('Carnitas','13','Southwest base, seasoned pulled pork, red onions, green chilis, queso drizzle'),
     I('Chicken Bacon Alfredo','13','Alfredo base, chicken, bacon, and mozzarella'), I('Hawaiian','12','Sweet chili base, Canadian bacon, red onion, pineapple, and mozzarella'),
@@ -266,7 +269,7 @@ export const MENU: MenuSection[] = [
     I('Steak & Blue Cheese','13.5','Steak, cherry tomatoes, bacon bits, pickled onion, cucumbers, and blue cheese crumbles') ] },
   { g:'salad', title:'Sauces & Dressings', boxed:true, tag:'add more flavor', note:'Add to any menu item or on the side for 50¢ each', items:[],
     extras:[ {label:'', list:['Avocado Ranch','Balsamic Vinaigrette','BBQ','Blue Cheese','Caesar','Cajun Ranch','French','Honey Mustard','Pesto','Ranch','Stone Ground Mustard','Southwest Sauce','Thousand Island','TimeOut Sauce','Queso']} ] },
-  { g:'more', title:'Broasted Chicken', tag:'', note:'Crispy golden-fried chicken dinners. *Sorry, no substitutions.', img:"/assets/web/broasted.jpg", items:[
+  { g:'more', title:'Broasted Chicken', tag:'', note:'Crispy golden-fried chicken dinners. *Sorry, no substitutions.', img:"/assets/web/broasted-tray.jpg", items:[
     I('4PC','15','Includes coleslaw and one individual-sized side of choice','Breast, wing, thigh, leg*'),
     I('8PC','24','Includes coleslaw and a large-sized side of choice','Breast, wing, thigh, leg x2*') ] },
   { g:'more', title:'Kids', tag:'served with mandarin oranges or any side option', note:'', items:[

@@ -22,6 +22,7 @@ export const SITEMAP_GROUPS: IndexGroup[] = [
       { label: NAV_LABELS.contact, href: ROUTES.contact },
       { label: NAV_LABELS.gifts, href: ROUTES.gifts },
       { label: NAV_LABELS.faq, href: ROUTES.faq },
+      { label: NAV_LABELS.reviews, href: ROUTES.reviews },
     ],
   },
   {
@@ -126,6 +127,11 @@ export const SERVICE_INDEX_GROUPS: IndexGroup[] = [
         label: NAV_LABELS.contact,
         href: ROUTES.contact,
         blurb: "Call, email or send a note. Open every day at 11 AM.",
+      },
+      {
+        label: NAV_LABELS.reviews,
+        href: ROUTES.reviews,
+        blurb: "Real Google reviews from guests who dined with us.",
       },
     ],
   },

@@ -1,14 +1,21 @@
-import { FEATURED_REVIEWS, GOOGLE_REVIEWS } from "@/data/reviews";
+import Link from "next/link";
+import { FEATURED_REVIEWS, GOOGLE_REVIEWS, reviewExcerpt } from "@/data/reviews";
+import { ROUTES } from "@/data/content";
 
 function Stars({ rating }: { rating: number }) {
-  const full = Math.round(rating);
   return (
-    <span className="gr-stars" aria-label={`${rating} out of 5 stars`}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <span key={i} className={i < full ? "is-on" : ""}>
-          ★
-        </span>
-      ))}
+    <span className="gr-stars rating-stars" aria-label={`${rating} out of 5 stars`}>
+      {Array.from({ length: 5 }, (_, i) => {
+        const fill = Math.max(0, Math.min(1, rating - i));
+        return (
+          <span key={i} className="rating-star">
+            <span className="rating-star-base">★</span>
+            <span className="rating-star-fill" style={{ width: `${fill * 100}%` }}>
+              ★
+            </span>
+          </span>
+        );
+      })}
     </span>
   );
 }
@@ -38,6 +45,7 @@ function GoogleMark({ className = "" }: { className?: string }) {
 
 export default function GoogleReviews() {
   const widgetId = process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_WIDGET_ID;
+  const homeReviews = FEATURED_REVIEWS.slice(0, 9);
 
   return (
     <section className="gr-section" aria-labelledby="google-reviews-title">
@@ -67,7 +75,7 @@ export default function GoogleReviews() {
                 <Stars rating={GOOGLE_REVIEWS.rating} />
               </div>
               <span className="gr-score-meta">
-                Based on {GOOGLE_REVIEWS.count}+ {GOOGLE_REVIEWS.label}
+                Based on {GOOGLE_REVIEWS.count} {GOOGLE_REVIEWS.label}
               </span>
             </div>
           </a>
@@ -78,45 +86,44 @@ export default function GoogleReviews() {
             <div className={`elfsight-app-${widgetId}`} data-elfsight-app-lazy />
           </div>
         ) : (
-          <div className="gr-grid">
-            {FEATURED_REVIEWS.map((review) => (
-              <article key={`${review.name}-${review.when}`} className="gr-card">
-                <div className="gr-card-top">
-                  <Stars rating={review.rating} />
-                  <GoogleMark className="gr-card-mark" />
-                </div>
-                <p className="gr-card-text">{review.text}</p>
-                <div className="gr-card-foot">
-                  <div className="gr-avatar" aria-hidden="true">
-                    {review.name.charAt(0)}
+          <div className="gr-grid gr-grid-home">
+            {homeReviews.map((review) => {
+              const excerpt = reviewExcerpt(review.text);
+              return (
+                <article
+                  key={`${review.name}-${review.when}`}
+                  className="gr-card gr-card-even"
+                >
+                  <div className="gr-card-top">
+                    <Stars rating={review.rating} />
+                    <GoogleMark className="gr-card-mark" />
                   </div>
-                  <div>
-                    <strong>{review.name}</strong>
-                    <span>{review.when}</span>
+                  {excerpt ? (
+                    <p className="gr-card-text">{excerpt}</p>
+                  ) : (
+                    <p className="gr-card-text gr-card-text-stars-only">
+                      Rated {review.rating} out of 5 on Google
+                    </p>
+                  )}
+                  <div className="gr-card-foot">
+                    <div className="gr-avatar" aria-hidden="true">
+                      {review.name.charAt(0)}
+                    </div>
+                    <div>
+                      <strong>{review.name}</strong>
+                      <span>{review.when}</span>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         )}
 
         <div className="gr-actions">
-          <a
-            className="btn btn-navy"
-            href={GOOGLE_REVIEWS.mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            See all Google reviews
-          </a>
-          <a
-            className="btn btn-outline"
-            href={GOOGLE_REVIEWS.writeUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Leave a review
-          </a>
+          <Link className="btn btn-navy" href={ROUTES.reviews}>
+            See more Google reviews
+          </Link>
         </div>
       </div>
     </section>
