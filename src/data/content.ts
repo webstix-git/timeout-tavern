@@ -517,6 +517,7 @@ export type SignatureDish = {
   price: string;
   priceLabel: string;
   desc: string;
+  descBold?: string;
   href: string;
 };
 
