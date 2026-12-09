@@ -86,6 +86,7 @@ export const ROUTES = {
   drinks: "/drinks",
   specials: "/specials",
   events: "/events",
+  backroomParty: "/private-backroom-party",
   dining: "/dining",
   corporate: "/corporate",
   catering: "/catering",
@@ -111,6 +112,7 @@ export const NAV_LABELS: Record<RouteKey, string> = {
   drinks: "Cocktails & Spirits",
   specials: "Happy Hour Specials",
   events: "Private Events",
+  backroomParty: "Private Backroom Party",
   dining: "Private Dining Rooms",
   corporate: "Corporate Events",
   catering: "Catering Services",
@@ -128,7 +130,7 @@ export const NAV_GROUPS: { key: RouteKey; label: string; kids: RouteKey[] }[] = 
   { key: "home", label: "Home", kids: [] },
   { key: "aboutus", label: "About", kids: ["aboutus", "about"] },
   { key: "menu", label: "Menus", kids: ["menu", "lunch", "dinner", "drinks", "specials"] },
-  { key: "events", label: "Events", kids: ["events", "dining", "corporate", "catering"] },
+  { key: "backroomParty", label: "Events", kids: ["backroomParty", "dining", "catering"] },
   { key: "faq", label: "FAQs", kids: [] },
   { key: "reviews", label: "Reviews", kids: [] },
   { key: "contact", label: "Contact Us", kids: [] },
@@ -301,7 +303,7 @@ export const SPECIALS: SpecialDay[] = [
     d: [1],
     img: "/assets/web/burger.jpg",
     items: [
-      T("Build Your Own Burger!", "Starting at $8.50, available all day. Add toppings for an additional price."),
+      T("Build Your Own Burger!", "Starting at $8.50, available all day. Includes choice of side. Add toppings for an additional price."),
       T("$1 off Mules", ""),
       T("$1 off Canned Cocktails & Seltzers", ""),
     ],
@@ -312,10 +314,11 @@ export const SPECIALS: SpecialDay[] = [
     d: [2],
     img: "/assets/web/margs.jpg",
     items: [
-      T("$5 margs all day", ""),
+      T("$5 Margaritas", ""),
+      T("$3.50 Corona and Modelo Bottles", ""),
       T("$1 off Fish and Shrimp Tacos", ""),
       T("$1 off Quesadillas & Nachos", ""),
-      T("2 for $7 Tacos", "Beef, Chicken, Carnitas, Steak (+$1)"),
+      T("2 for $7 Mix & Match Tacos", "Beef, Chicken, Carnitas, Steak (+$1)"),
     ],
   },
   {
@@ -417,7 +420,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
       {
         big: "$8.50",
         label: "Build Your Own Burger",
-        note: "Available all day. Add toppings for an additional price.",
+        note: "Available all day. Includes choice of side. Add toppings for an additional price.",
       },
       { big: "$1 off", label: "Mules" },
       { big: "$1 off", label: "Canned Cocktails & Seltzers" },
@@ -431,10 +434,11 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     img: "/assets/web/margs.jpg",
     headline: "Taco Tuesday",
     deals: [
-      { big: "$5", label: "Margs all day" },
+      { big: "$5", label: "Margaritas" },
+      { big: "$3.50", label: "Corona and Modelo Bottles" },
       { big: "$1 off", label: "Fish and Shrimp Tacos" },
       { big: "$1 off", label: "Quesadillas & Nachos" },
-      { big: "2 for $7", label: "Tacos", note: "Beef, Chicken, Carnitas, Steak (+$1)" },
+      { big: "2 for $7", label: "Mix & Match Tacos", note: "Beef, Chicken, Carnitas, Steak (+$1)" },
     ],
   },
   {
@@ -445,9 +449,9 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     img: "/assets/wings.jpg",
     headline: "Wing Wednesday",
     deals: [
-      { big: "$1 off", label: "ALL wings", note: "All day. Order in groups of 5" },
+      { big: "$1 per wing", label: "Boneless and Traditional Wings", note: "All day. Order in groups of 5" },
       { big: "$.50 off", label: "Tap Beers" },
-      { big: "$5", label: "Wine glasses", note: "6 to close" },
+      { big: "$5", label: "Saturday Bloody Bar", note: "6-Close" },
     ],
   },
   {
@@ -461,7 +465,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
       { big: "$1 off", label: "Pizzas" },
       { big: "$1 off", label: "Flatbreads" },
       { big: "$1 off", label: "Bomb Shots" },
-      { big: "$6", label: "All Rum Doubles", note: "6 to close" },
+      { big: "$6", label: "Rum Doubles", note: "6-Close" },
     ],
   },
   {
@@ -472,10 +476,9 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     img: "/assets/web/steak-salad.jpg",
     headline: "Fish Friday",
     deals: [
-      { big: "$15.50", label: "1pc Fish" },
-      { big: "$19.50", label: "2pc Fish" },
-      { big: "$14", label: "7pc Shrimp" },
-      { big: "Comes", label: "Coleslaw and choice of side" },
+      { big: "$15.50", label: "1pc Fish", note: "Coleslaw, and choice of side" },
+      { big: "$19.50", label: "2pc Fish", note: "Coleslaw, and choice of side" },
+      { big: "$14", label: "7pc Shrimp", note: "Coleslaw, and choice of side" },
       { big: "$3.50", label: "Busch Light Silos" },
       { big: "$3", label: "Fireball Shots" },
     ],
@@ -534,10 +537,11 @@ export const SIGNATURE_FOOD: SignatureDish[] = [
     price: "from $10.50",
     priceLabel: "with a side",
     desc: "6 oz. lean beef, grilled to order. $8.50 Burger Special every Monday.",
+    descBold: "Try our House Smash Burger!",
     href: "/menu?cat=burg",
   },
   {
-    name: "Signature Flatbreads",
+    name: "Fan Favorite Flatbreads",
     tag: "Great for sharing",
     img: "/assets/web/tatonka-flatbread.jpg",
     price: "from $11",
@@ -558,7 +562,7 @@ export const SIGNATURE_FOOD: SignatureDish[] = [
     name: "Mac of the Month",
     tag: "Monthly feature",
     img: "/assets/web/mac.jpg",
-    price: "Ask us",
+    price: "$10",
     priceLabel: "this month",
     desc: "A new mac & cheese every month. Ask your server what's on.",
     href: "/menu",
@@ -623,14 +627,15 @@ export const EXPERIENCES = [
     title: "Game-Day Gathering Spot",
     text: "Sports on every TV. A staple for Minnesota fans, with Barstool Bingo during Viking games.",
     img: "/assets/web/lifestyle/getschmittfaced-volleyball.jpg",
+    video: "/assets/web/lifestyle/game-days.mp4",
     alt: "Friends gathered for game day at TimeOut Tavern",
   },
   {
     when: "When the sun is out",
     title: "Patio & Rooftop",
     text: "Outdoor seating when the weather cooperates. Patio and rooftop patio.",
-    img: "/assets/web/store/patio-volleyball.jpg",
-    alt: "TimeOut Tavern patio overlooking the sand volleyball court",
+    img: "/assets/web/lifestyle/patio-rooftop.jpg",
+    alt: "TimeOut Tavern patio with Tito's umbrellas and outdoor seating",
   },
   {
     when: "Summer weeknights",
@@ -697,8 +702,8 @@ export const BAR_DRINKS = [
     eyebrow: "10 rotating tap lines",
     title: "Craft Beer",
     text: "Local and nearby brews on tap, plus cold cans and bottles for the patio and the game.",
-    img: "/assets/web/blueberry-beer.jpg",
-    alt: "Craft beer pour",
+    img: "/assets/web/craft-taps.jpg",
+    alt: "Craft beer taps behind the bar",
   },
   {
     eyebrow: "Signature cocktails",
@@ -739,12 +744,12 @@ export const WHY_TAVERN = [
 ] as const;
 
 export const GALLERY = [
-  "/assets/web/store/exterior.jpg",
-  "/assets/web/store/interior-mural.jpg",
-  "/assets/web/store/dining-room.jpg",
-  "/assets/web/store/patio-volleyball.jpg",
-  "/assets/web/margs.jpg",
-  "/assets/web/steak-salad-top.jpg",
+  "/assets/web/lifestyle/schmittfaced-01.jpg",
+  "/assets/web/lifestyle/schmittfaced-02.jpg",
+  "/assets/web/lifestyle/schmittfaced-03.jpg",
+  "/assets/web/lifestyle/schmittfaced-04.jpg",
+  "/assets/web/lifestyle/schmittfaced-05.jpg",
+  "/assets/web/lifestyle/schmittfaced-06.jpg",
 ];
 
 export const EVENT_TYPES = [

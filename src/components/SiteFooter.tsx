@@ -13,9 +13,8 @@ const EAT_DRINK = [
 ] as const;
 
 const GATHERINGS = [
-  { href: ROUTES.events, label: "Private Events" },
+  { href: ROUTES.backroomParty, label: "Private Backroom Party" },
   { href: ROUTES.dining, label: "Private Dining Rooms" },
-  { href: ROUTES.corporate, label: "Corporate Events" },
   { href: ROUTES.catering, label: "Catering Services" },
 ] as const;
 

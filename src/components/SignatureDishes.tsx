@@ -30,11 +30,18 @@ export default function SignatureDishes() {
             {SIGNATURE_FOOD.map((d, k) => {
               const on = k === i;
               return (
-                <button
+                <div
                   key={d.name}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   className={`sig-dishes-item${on ? " is-active" : ""}`}
                   onClick={() => setI(k)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setI(k);
+                    }
+                  }}
                 >
                   <img src={d.img} alt={`${d.name} at TimeOut Tavern`} loading="lazy" />
                   <span className="sig-dishes-item-body">
@@ -42,9 +49,23 @@ export default function SignatureDishes() {
                       <span className="display sig-dishes-item-name">{d.name}</span>
                       <span className="sig-dishes-item-price">{d.price}</span>
                     </span>
-                    <span className="sig-dishes-item-desc">{d.desc}</span>
+                    <span className="sig-dishes-item-desc">
+                      {d.desc}
+                      {"descBold" in d && d.descBold ? (
+                        <>
+                          {" "}
+                          <Link
+                            href={d.href}
+                            className="sig-dishes-inline-link"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <strong>{d.descBold}</strong>
+                          </Link>
+                        </>
+                      ) : null}
+                    </span>
                   </span>
-                </button>
+                </div>
               );
             })}
           </div>

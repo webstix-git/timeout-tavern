@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
-import { ADDRESS, EXPERIENCES, FACEBOOK_URL, MAPS_URL } from "@/data/content";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { ADDRESS, EXPERIENCES, FACEBOOK_URL, MAPS_URL, ROUTES } from "@/data/content";
 
 function defaultSeason(): "summer" | "winter" {
   const m = new Date().getMonth();
@@ -12,7 +13,19 @@ function defaultSeason(): "summer" | "winter" {
 export default function TavernExperience() {
   const stripRef = useRef<HTMLDivElement | null>(null);
   const [season, setSeason] = useState<"summer" | "winter">(defaultSeason);
+  const [activeVideo, setActiveVideo] = useState<{ src: string; title: string; alt: string } | null>(
+    null,
+  );
   const dow = useMemo(() => new Date().getDay(), []);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setActiveVideo(null);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeVideo]);
 
   const rhythm = useMemo(() => {
     const rows = [
@@ -52,7 +65,7 @@ export default function TavernExperience() {
             <a className="btn btn-green" href={MAPS_URL} target="_blank" rel="noreferrer">
               Get directions
             </a>
-            <Link className="btn tav-exp-intro-outline" href="/events">
+            <Link className="btn tav-exp-intro-outline" href={ROUTES.backroomParty}>
               Plan a party
             </Link>
           </div>
@@ -74,10 +87,36 @@ export default function TavernExperience() {
       <div className="tav-exp-strip" ref={stripRef}>
         {EXPERIENCES.map((m) => (
           <article key={m.title} className="tav-exp-card">
-            <img src={m.img} alt={m.alt} loading="lazy" />
+            {"video" in m && m.video ? (
+              <video
+                src={m.video}
+                aria-label={m.alt}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              />
+            ) : (
+              <img src={m.img} alt={m.alt} loading="lazy" />
+            )}
             <div className="tav-exp-card-shade" />
             <div className="tav-exp-card-top">
               <span className="tav-exp-card-when">{m.when}</span>
+              {"video" in m && m.video ? (
+                <button
+                  type="button"
+                  className="tav-exp-card-play"
+                  aria-label={`Play ${m.title} video`}
+                  onClick={() =>
+                    setActiveVideo({ src: m.video!, title: m.title, alt: m.alt })
+                  }
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M8 5.5v13l10.5-6.5L8 5.5z" />
+                  </svg>
+                </button>
+              ) : null}
             </div>
             <div className="tav-exp-card-foot">
               <h3 className="display tav-exp-card-title">{m.title}</h3>
@@ -96,7 +135,7 @@ export default function TavernExperience() {
             <a className="btn btn-navy" href={MAPS_URL} target="_blank" rel="noreferrer">
               Get directions
             </a>
-            <Link className="btn tav-exp-cta-outline" href="/events">
+            <Link className="btn tav-exp-cta-outline" href={ROUTES.backroomParty}>
               Plan a party
             </Link>
           </div>
@@ -213,11 +252,51 @@ export default function TavernExperience() {
           <a className="btn btn-green" href={MAPS_URL} target="_blank" rel="noreferrer">
             Get directions
           </a>
-          <Link className="btn tav-exp-intro-outline" href="/events">
+          <Link className="btn tav-exp-intro-outline" href={ROUTES.backroomParty}>
             Plan a party
           </Link>
         </div>
       </div>
+
+      {activeVideo && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              className="tav-exp-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeVideo.title}
+              onClick={() => setActiveVideo(null)}
+            >
+              <div className="tav-exp-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+                <button
+                  type="button"
+                  className="tav-exp-lightbox-close"
+                  aria-label="Close video"
+                  onClick={() => setActiveVideo(null)}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      d="M6 6l12 12M18 6L6 18"
+                    />
+                  </svg>
+                </button>
+                <video
+                  src={activeVideo.src}
+                  aria-label={activeVideo.alt}
+                  controls
+                  autoPlay
+                  playsInline
+                  loop
+                />
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </section>
   );
 }

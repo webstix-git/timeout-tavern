@@ -179,14 +179,6 @@ export default function DrinksPageView() {
                         {dealLabel}
                       </div>
                     ) : null}
-                    <a
-                      className="btn btn-green drinks-card-order"
-                      href={ORDER_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Order Online
-                    </a>
                   </div>
                 </article>
               );

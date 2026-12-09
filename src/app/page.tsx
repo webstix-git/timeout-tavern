@@ -76,7 +76,7 @@ export default function HomePage() {
             Stay for the atmosphere.
           </h1>
           <p>
-            Sports on every TV, award-winning wings, signature cocktails and a seat for everyone in
+            Sports on every TV, award-winning wings, specialty cocktails and a seat for everyone in
             La Crescent, Minnesota.
           </p>
           <div className="actions">
@@ -119,7 +119,8 @@ export default function HomePage() {
             <div className="eyebrow">Why locals keep coming back</div>
             <h2 className="display why-tavern-title">
               <span className="why-tavern-title-line">Come for the food.</span>
-              <span className="why-tavern-title-line">Stay for the night.</span>
+              <span className="why-tavern-title-line">Stay for the</span>
+              <span className="why-tavern-title-line">atmosphere.</span>
             </h2>
             <p className="why-tavern-lead">
               Homemade sauces, sports on every TV, and a seat waiting. Open every day since 2014.

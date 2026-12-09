@@ -147,8 +147,12 @@ export const ALL_GOOGLE_REVIEWS: GoogleReview[] = [
   { name: "Mktch9", rating: 5, when: "5 months ago", text: "" },
 ].map((review) => ({ ...review, text: cleanReviewText(review.text) }));
 
-/** Homepage: first 9 newest Google reviews (stars and/or text). */
-export const FEATURED_REVIEWS: GoogleReview[] = ALL_GOOGLE_REVIEWS.slice(0, 9);
+/** Homepage: newest Google reviews for the guest-saying cards (skip the 2★). */
+export const FEATURED_REVIEWS: GoogleReview[] = ALL_GOOGLE_REVIEWS.filter(
+  (review) => review.rating !== 2,
+).slice(0, 9);
 
-/** Inside page: first 30 newest Google reviews (stars and/or text). */
-export const PAGE_GOOGLE_REVIEWS: GoogleReview[] = ALL_GOOGLE_REVIEWS.slice(0, 30);
+/** Inside page: 5-star Google reviews only. */
+export const PAGE_GOOGLE_REVIEWS: GoogleReview[] = ALL_GOOGLE_REVIEWS.filter(
+  (review) => review.rating === 5,
+);
