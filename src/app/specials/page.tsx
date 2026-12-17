@@ -71,8 +71,8 @@ export default function SpecialsPage() {
             <Link className="btn btn-green" href={`${ROUTES.menu}?cat=flat`}>
               See all flatbreads
             </Link>
-            <Link className="btn btn-navy" href={ROUTES.dinner}>
-              Dinner menu
+            <Link className="btn btn-navy" href={ROUTES.menu}>
+              Lunch/Dinner Menu
             </Link>
           </div>
         </div>

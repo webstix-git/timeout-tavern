@@ -15,21 +15,21 @@ const SERVICES = [
     chip: "lime" as const,
   },
   {
-    eyebrow: "Pickup · Ready when you are",
-    where: "Large group orders welcome",
-    title: "Catering & large group orders",
+    eyebrow: "Take out catering",
+    where: "Large group orders to go",
+    title: "Large group orders to go",
     img: "/assets/web/tatonka-flatbread.jpg",
     alt: "Tatonka flatbread sliced for sharing",
-    text: "Feeding the office, the team or the whole family? We handle large group pickup orders and catering.",
+    text: "Feeding the office, the team or the whole family? We handle take out catering and large group pickup orders.",
     uses: ["Office lunches", "Team meals", "Family gatherings", "Large group pickup"],
-    cta: "Catering options",
+    cta: "Large group take out",
     href: "/catering",
     chip: "green" as const,
   },
 ] as const;
 
 const STEPS = [
-  { n: "1", t: "Reach out", d: "Call or send an inquiry with your date and headcount." },
+  { n: "1", t: "Reach out", d: "Call, email, or send an inquiry with your date and headcount." },
   { n: "2", t: "Plan it together", d: "We help pick the menu and set up the details." },
   { n: "3", t: "Enjoy", d: "Show up to your party, or pick up your order ready to go." },
 ] as const;

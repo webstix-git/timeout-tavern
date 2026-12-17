@@ -106,16 +106,16 @@ export const NAV_LABELS: Record<RouteKey, string> = {
   home: "Home",
   aboutus: "About Us",
   about: "Our Story",
-  menu: "Menus",
-  lunch: "Lunch Menu",
-  dinner: "Dinner Menu",
+  menu: "Lunch/Dinner Menu",
+  lunch: "Lunch/Dinner Menu",
+  dinner: "Lunch/Dinner Menu",
   drinks: "Cocktails & Spirits",
   specials: "Happy Hour Specials",
   events: "Private Events",
   backroomParty: "Private Backroom Party",
   dining: "Private Dining Rooms",
   corporate: "Corporate Events",
-  catering: "Catering Services",
+  catering: "Large Group Take Out",
   contact: "Contact Us",
   gifts: "Gift Cards",
   sitemap: "Sitemap",
@@ -129,7 +129,7 @@ export const NAV_LABELS: Record<RouteKey, string> = {
 export const NAV_GROUPS: { key: RouteKey; label: string; kids: RouteKey[] }[] = [
   { key: "home", label: "Home", kids: [] },
   { key: "aboutus", label: "About", kids: ["aboutus", "about"] },
-  { key: "menu", label: "Menus", kids: ["menu", "lunch", "dinner", "drinks", "specials"] },
+  { key: "menu", label: "Menus", kids: ["menu", "drinks", "specials"] },
   { key: "backroomParty", label: "Events", kids: ["backroomParty", "dining", "catering"] },
   { key: "faq", label: "FAQs", kids: [] },
   { key: "reviews", label: "Reviews", kids: [] },
@@ -228,7 +228,7 @@ export const MENU: MenuSection[] = [
     dips:['Ranch','Avocado Ranch','Cajun Ranch','Bleu Cheese'],
     dipsNote:'Each additional .50',
     foot:'make it a basket – add your choice of side for $2' },
-  { g:'fav', title:'Favorites', boxed:true, tag:'à la carte', note:'Add on a side for $2', img:"/assets/web/tacos-2.jpg", items:[
+  { g:'fav', title:'Favorites', boxed:true, tag:'à la carte', note:'Add on a side for $2', img:"/assets/web/quesadilla.jpg", items:[
     I('Chicken Strips','10.5','Served with sauce of choice'),
     I('Fish Tacos','10','Shredded cabbage, tomato, cheese, pickled onion, and southwest sauce','blackened or batter-fried cod'),
     I('Shrimp Tacos','9','Shredded cabbage, tomato, cheese, pickled onion, and southwest sauce','blackened or batter-fried'),
@@ -247,7 +247,7 @@ export const MENU: MenuSection[] = [
     { n:'10 Inch', p:'15', d:'', s:'cauliflower crust', x:'+ Toppings: $1 each' },
   ],
     extras:[ {label:'toppings', list:['Extra Cheese','Pepperoni','Sausage','Bacon','Tomatoes','Onions','Mushrooms','Jalapenos','Canadian Bacon','Green Olives','Black Olives','Pineapple','Green Peppers','Banana Peppers']} ] },
-  { g:'burg', title:'Burgers', boxed:true, tag:'pick one side', note:'6 oz. lean ground beef patty, lightly seasoned, grilled to perfection, and served on a locally baked bun.\nAll burgers are cooked to medium unless requested otherwise.', img:"/assets/web/burger.jpg", items:[
+  { g:'burg', title:'Burgers', boxed:true, tag:'pick one side', note:'6 oz. lean ground beef patty, lightly seasoned, grilled to perfection, and served on a locally baked bun.\nAll burgers are cooked to medium unless requested otherwise.', img:"/assets/hero-burger.jpg", items:[
     I('Hamburger','10.5'), I('Cheeseburger','11.5'), I('Bacon Cheeseburger','13.5'), I('Mushroom Swiss','13'),
     I('Smash Burger','15','Two 4oz. smash patties, cooked with onion, topped with American cheese, thousand island, tomato, lettuce, and raw onion'),
     I('TimeOut','13.5','Cheese, lettuce, tomato, onion, and house sauce'), I('Jalapeno Popper','14','Sweet chili base, jalapeno cream cheese, and bacon'),
@@ -329,7 +329,7 @@ export const SPECIALS: SpecialDay[] = [
     items: [
       T("ALL DAY: $1 Off ALL wings", "Order in groups of 5"),
       T("$.50 Off Tap Beers", ""),
-      T("6 to close: $5 wine glasses", ""),
+      T("$5 Glasses of Wine", "6 to close"),
     ],
   },
   {
@@ -341,14 +341,14 @@ export const SPECIALS: SpecialDay[] = [
       T("$1 off Pizzas", ""),
       T("$1 off Flatbreads", ""),
       T("$1 off Bomb Shots", ""),
-      T("6 to close: $6 All Rum Doubles", ""),
+      T("$6 Rum Doubles", "6-Close"),
     ],
   },
   {
     day: "Friday",
     title: "Fish Friday",
     d: [5],
-    img: "/assets/web/steak-salad.jpg",
+    img: "/assets/web/fish-dinner.jpg",
     items: [
       T("$15.50 1pc Fish", ""),
       T("$19.50 2pc Fish", ""),
@@ -362,7 +362,7 @@ export const SPECIALS: SpecialDay[] = [
     day: "Saturday & Sunday",
     title: "Saturday / Sunday",
     d: [6, 0],
-    img: "/assets/web/bloody-purple.jpg",
+    img: "/assets/web/bloody-mary-bar.jpg",
     items: [
       T("Build your own Bloody Bar", "11 AM – 2 PM"),
       T("$5 Double Screwdrivers & Screw-ups", ""),
@@ -451,7 +451,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     deals: [
       { big: "$1 per wing", label: "Boneless and Traditional Wings", note: "All day. Order in groups of 5" },
       { big: "$.50 off", label: "Tap Beers" },
-      { big: "$5", label: "Saturday Bloody Bar", note: "6-Close" },
+      { big: "$5", label: "Glasses of Wine", note: "6-Close" },
     ],
   },
   {
@@ -465,7 +465,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
       { big: "$1 off", label: "Pizzas" },
       { big: "$1 off", label: "Flatbreads" },
       { big: "$1 off", label: "Bomb Shots" },
-      { big: "$6", label: "Rum Doubles", note: "6-Close" },
+      { big: "6-Close", label: "$6 Rum Doubles" },
     ],
   },
   {
@@ -473,7 +473,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     short: "Fri",
     day: "Friday",
     dows: [5],
-    img: "/assets/web/steak-salad.jpg",
+    img: "/assets/web/fish-dinner.jpg",
     headline: "Fish Friday",
     deals: [
       { big: "$15.50", label: "1pc Fish", note: "Coleslaw, and choice of side" },
@@ -488,7 +488,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     short: "Sat–Sun",
     day: "Sat & Sun",
     dows: [6, 0],
-    img: "/assets/web/bloody-purple.jpg",
+    img: "/assets/web/bloody-mary-bar.jpg",
     headline: "Weekend Bloody Bar",
     deals: [
       { big: "11 AM–2 PM", label: "Build your own Bloody Bar" },
@@ -500,7 +500,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
 ];
 
 export const DRINKS: DrinkSection[] = [
-  { eyebrow:'Saturdays & Sundays · 11 AM–2 PM', title:'Bloody Mary Bar', img:"/assets/web/bloody-purple.jpg", text:'Build your own on the weekends with beef sticks, cheese, pickles, olives, asparagus, peppers and bacon.', list:[], deal:'' },
+  { eyebrow:'Saturdays & Sundays · 11 AM–2 PM', title:'Bloody Mary Bar', img:"/assets/web/bloody-mary-bar.jpg", text:'Build your own on the weekends with beef sticks, cheese, pickles, olives, asparagus, peppers and bacon.', list:[], deal:'' },
   { eyebrow:'10 rotating tap lines', title:'Local Craft Beer', img:"/assets/web/blueberry-beer.jpg", text:'Rotating craft beers on 10 tap lines, a lot of them brewed in Minnesota or close by.', list:[], deal:'$0.50 off tap beers every Wednesday' },
   { eyebrow:'A variety of flavors', title:'Margaritas', img:"/assets/web/margs.jpg", text:'Classic or flavored, salted rim and a lime on top.', list:[], deal:'$5 Margaritas every Tuesday' },
   { eyebrow:'Brandy or whiskey', title:'Bourbon & Old Fashioneds', img:"/assets/web/bourbons.jpg", text:'Quality bourbons on the shelf and Old Fashioneds made with brandy or whiskey, the Minnesota way.', list:[], deal:'' },
@@ -547,7 +547,7 @@ export const SIGNATURE_FOOD: SignatureDish[] = [
     img: "/assets/web/tatonka-flatbread.jpg",
     price: "from $11",
     priceLabel: "8 styles",
-    desc: "Reuben, Tatonka, Philly cheesesteak, carnitas, chicken bacon alfredo and more.",
+    desc: "Reuben, Tatonka, Philly Cheesesteak, Carnitas, Chicken Bacon Alfredo and more.",
     href: "/menu?cat=flat",
   },
   {
@@ -556,8 +556,17 @@ export const SIGNATURE_FOOD: SignatureDish[] = [
     img: "/assets/web/reuben.jpg",
     price: "from $9.50",
     priceLabel: "6 rolls",
-    desc: "Bacon mac & cheese, Reuben, cordon bleu, jalapeno, crab rangoon and pickle rolls.",
+    desc: "Bacon Mac & Cheese, Reuben, Cordon Bleu, Jalapeno, Crab Rangoon and Pickle Rolls.",
     href: "/menu?cat=start",
+  },
+  {
+    name: "Salad Bar",
+    tag: "Mon-Fri · 11 AM-2 PM",
+    img: "/assets/web/salad-bar.jpg",
+    price: "11 AM-2 PM",
+    priceLabel: "weekdays",
+    desc: "Build your own from fresh greens, toppings and dressings. Available Monday through Friday during lunch.",
+    href: "/menu?cat=salad",
   },
   {
     name: "Mac of the Month",
@@ -656,15 +665,15 @@ export const EXPERIENCES = [
     when: "Sat & Sun · 11 AM-2 PM",
     title: "Weekend Bloody Mary Bar",
     text: "Build your own on the weekends with beef sticks, cheese, pickles, olives, asparagus, peppers and bacon.",
-    img: "/assets/web/bloody-bar.jpg",
+    img: "/assets/web/bloody-mary-bar-close.jpg",
     alt: "Weekend Bloody Mary bar at TimeOut Tavern",
   },
   {
     when: "Any size party",
     title: "Private Dining & Parties",
     text: "Book the back dining room for birthdays, team parties, showers and gatherings. Fit for big or small.",
-    img: "/assets/web/store/dining-room.jpg",
-    alt: "Dining room tables ready for a private gathering",
+    img: "/assets/web/store/private-dining-party.jpg",
+    alt: "Guests gathered for a party at TimeOut Tavern",
   },
 ] as const;
 
@@ -696,7 +705,7 @@ export const BAR_DRINKS = [
     eyebrow: "Saturdays & Sundays · 11 AM–2 PM",
     title: "Bloody Mary Bar",
     text: "Build your own with beef sticks, cheese, pickles, olives, asparagus, peppers and bacon.",
-    img: "/assets/web/bloody-purple.jpg",
+    img: "/assets/web/bloody-mary-bar.jpg",
     alt: "Weekend Bloody Mary bar",
   },
   {
@@ -733,8 +742,8 @@ export const WHY_TAVERN = [
   {
     title: "Sports on every TV",
     text: "Game days, leagues, and a crowd that shows up for every kickoff.",
-    img: "/assets/web/bourbons.jpg",
-    alt: "Bar lined with bottles and TVs",
+    img: "/assets/web/lifestyle/game-days.jpg",
+    alt: "Fans watching the game on TVs in the dining area",
   },
   {
     title: "Open every day at 11 AM",
@@ -792,21 +801,34 @@ export const EVENTS_PATHS = [
     cta: "Plan corporate",
   },
   {
-    title: "Catering Services",
+    title: "Large Group Take Out",
     text: "Large group pickup orders of wings, flatbreads, broasted chicken and more.",
     img: "/assets/web/broasted-tray.jpg",
     href: "/catering",
-    cta: "View catering",
+    cta: "View take out options",
   },
 ] as const;
 
 export const CATERING_ITEMS = [
-  { title: "Signature Wings", boxed: true, img: "/assets/wings.jpg", text: "Traditional or boneless in any of our 10 sauces and 4 dry rubs." },
+  {
+    title: "Broasted Chicken",
+    img: "/assets/web/broasted.jpg",
+    text: "Golden-fried chicken dinners with coleslaw and sides, ready for large group pickup.",
+  },
+  {
+    title: "Pizzas",
+    img: "/assets/web/pizza.jpg",
+    text: "Build-your-own pizzas for the office, the team or the whole family.",
+  },
+  {
+    title: "Boneless & Traditional Wings",
+    boxed: true,
+    img: "/assets/wings.jpg",
+    text: "Large group orders of boneless or traditional wings in any of our 10 sauces and 4 dry rubs.",
+  },
   { title: "Flatbreads", img: "/assets/web/reuben-flatbread.jpg", text: "Eight signature flatbreads, sliced and ready to share." },
   { title: "Roll Appetizers", img: "/assets/web/reuben.jpg", text: "Homemade rolls with their dipping sauces." },
-  { title: "Broasted Chicken", img: "/assets/web/broasted.jpg", text: "Golden-fried chicken with coleslaw and sides." },
   { title: "Salads", img: "/assets/web/chef-salad.jpg", text: "Chef's, Caesar, Southwest and Steak & Blue Cheese." },
-  { title: "Tacos & Nachos", img: "/assets/web/tacos.jpg", text: "Southwest nachos, quesadillas and tacos for a crowd." },
 ];
 
 export const CATERING_STEPS = [
@@ -834,7 +856,7 @@ export const VALUES = [
 ];
 
 export const AMENITIES = [
-  { title: "Sports on every TV", img: "/assets/web/store/interior-mural.jpg", text: "A staple in town for all Minnesota sports, with Barstool Bingo during Viking football games." },
+  { title: "Sports on every TV", img: "/assets/web/lifestyle/schmittfaced-06.jpg", text: "A staple in town for all Minnesota sports, with Barstool Bingo during Viking football games." },
   { title: "10 craft taps", img: "/assets/web/blueberry-beer.jpg", text: "Rotating craft beers on 10 tap lines, a lot of them brewed in Minnesota or close by." },
   { title: "Signature cocktails", img: "/assets/web/margs.jpg", text: "Margaritas, Old Fashioneds, Bloody Marys, quality bourbons and dirty sodas." },
   { title: "Patio & rooftop patio", img: "/assets/web/store/patio-volleyball.jpg", text: "Outdoor seating when the weather cooperates." },

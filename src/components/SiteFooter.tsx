@@ -5,17 +5,15 @@ import { usePathname } from "next/navigation";
 import { ADDRESS, IMAGES, MAPS_URL, NAV_LABELS, ORDER_URL, ROUTES } from "@/data/content";
 
 const EAT_DRINK = [
-  { href: ROUTES.menu, label: "Menus" },
-  { href: ROUTES.lunch, label: "Lunch Menu" },
-  { href: ROUTES.dinner, label: "Dinner Menu" },
-  { href: ROUTES.drinks, label: "Cocktails & Spirits" },
-  { href: ROUTES.specials, label: "Happy Hour Specials" },
+  { href: ROUTES.menu, label: NAV_LABELS.menu },
+  { href: ROUTES.drinks, label: NAV_LABELS.drinks },
+  { href: ROUTES.specials, label: NAV_LABELS.specials },
 ] as const;
 
 const GATHERINGS = [
   { href: ROUTES.backroomParty, label: "Private Backroom Party" },
   { href: ROUTES.dining, label: "Private Dining Rooms" },
-  { href: ROUTES.catering, label: "Catering Services" },
+  { href: ROUTES.catering, label: NAV_LABELS.catering },
 ] as const;
 
 export default function SiteFooter() {

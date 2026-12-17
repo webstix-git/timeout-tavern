@@ -3,8 +3,8 @@ export default function WelcomeMedia() {
     <div className="welcome-media">
       <img
         className="welcome-media-main"
-        src="/assets/web/patio-wide.jpg"
-        alt="Time Out Tavern patio and restaurant"
+        src="/assets/web/store/patio-volleyball.jpg"
+        alt="Time Out Tavern patio overlooking the sand volleyball court"
       />
     </div>
   );

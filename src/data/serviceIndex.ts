@@ -138,12 +138,12 @@ export const GATHER_ITEMS: GatherItem[] = [
     alt: "Cocktails for a corporate gathering",
   },
   {
-    title: "Catering pickup",
+    title: "Large Group Take Out",
     text: "Large-group orders of wings, flatbreads, broasted chicken, salads, tacos, and nachos, ready to pick up.",
     href: ROUTES.catering,
-    cta: "View catering",
+    cta: "View take out options",
     img: "/assets/web/broasted-tray.jpg",
-    alt: "Broasted chicken catering tray",
+    alt: "Broasted chicken large group take out tray",
   },
 ];
 
@@ -198,8 +198,6 @@ export const SERVICE_INDEX_FAQS: FaqItem[] = FAQ_PAGE_ITEMS;
 
 export const OFFER_QUICK_LINKS = [
   { label: NAV_LABELS.menu, href: ROUTES.menu },
-  { label: NAV_LABELS.lunch, href: ROUTES.lunch },
-  { label: NAV_LABELS.dinner, href: ROUTES.dinner },
   { label: NAV_LABELS.drinks, href: ROUTES.drinks },
   { label: NAV_LABELS.specials, href: ROUTES.specials },
   { label: NAV_LABELS.events, href: ROUTES.events },

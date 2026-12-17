@@ -11,14 +11,21 @@ function todayKey() {
 }
 
 function hasTimeText(text: string) {
-  return /\b(\d{1,2}(?::\d{2})?\s?(AM|PM)|after\s+\d|before\s+\d|\d{1,2}\s?[–-]\s?\d{1,2})\b/i.test(
+  return /\b(\d{1,2}(?::\d{2})?\s?(AM|PM)|after\s+\d|before\s+\d|\d{1,2}\s?[–-]\s?\d{1,2}|\d{1,2}\s*(?:[-–]|to)\s*close)\b/i.test(
     text
   );
 }
 
 function ClockIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path
         fill="currentColor"
         d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm.75 3.5h-1.5v5.2l4.1 2.4.75-1.3-3.35-1.95V7.5z"

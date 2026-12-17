@@ -56,13 +56,14 @@ function MenuSectionCard({ section }: { section: MenuSection }) {
   const isSauces = section.title === "Sauces & Dressings";
   const isBroasted = section.title === "Broasted Chicken";
   const isSides = section.title === "Sides";
+  const isBurgers = section.title === "Burgers";
   const useBanner = isWings || Boolean(section.boxed);
   const sauceList = isSauces ? (section.extras || []).flatMap((ex) => ex.list) : [];
 
   return (
     <section
       id={id}
-      className={`menu-card${isFeature ? " menu-card-feature" : ""}${isWings ? " menu-card-wings" : ""}${useBanner ? " menu-card-bannered" : ""}${isSauces ? " menu-card-sauces" : ""}${isBroasted ? " menu-card-broasted" : ""}${isSides ? " menu-card-sides" : ""}`}
+      className={`menu-card${isFeature ? " menu-card-feature" : ""}${isWings ? " menu-card-wings" : ""}${useBanner ? " menu-card-bannered" : ""}${isSauces ? " menu-card-sauces" : ""}${isBroasted ? " menu-card-broasted" : ""}${isSides ? " menu-card-sides" : ""}${isBurgers ? " menu-card-burgers" : ""}`}
     >
       {isSides ? (
         <div className="menu-sides-head">
@@ -322,10 +323,10 @@ function MenuSectionCard({ section }: { section: MenuSection }) {
 }
 
 const DEFAULT_HERO: MenuViewHero = {
-  eyebrow: "Lunch & Dinner · Served daily from 11 AM",
-  title: "Our Menu",
+  eyebrow: "Served daily from 11 AM",
+  title: "Lunch/Dinner Menu",
   lead:
-    "Award-winning wings, char-grilled burgers, flatbreads, homemade rolls and soup. Dine in, carry out or order online.",
+    "Award-winning wings, char-grilled burgers, flatbreads, homemade rolls and soup. Same menu for lunch and dinner — dine in, carry out or order online.",
   img: "/assets/web/burger.jpg",
 };
 

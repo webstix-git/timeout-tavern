@@ -29,8 +29,6 @@ export const SITEMAP_GROUPS: IndexGroup[] = [
     title: "Eat & drink",
     links: [
       { label: NAV_LABELS.menu, href: ROUTES.menu },
-      { label: NAV_LABELS.lunch, href: ROUTES.lunch },
-      { label: NAV_LABELS.dinner, href: ROUTES.dinner },
       { label: NAV_LABELS.drinks, href: ROUTES.drinks },
       { label: NAV_LABELS.specials, href: ROUTES.specials },
     ],
@@ -56,17 +54,7 @@ export const SERVICE_INDEX_GROUPS: IndexGroup[] = [
       {
         label: NAV_LABELS.menu,
         href: ROUTES.menu,
-        blurb: "The full food menu, from wings and flatbreads to burgers and broasted chicken.",
-      },
-      {
-        label: NAV_LABELS.lunch,
-        href: ROUTES.lunch,
-        blurb: "Lunch favorites ready for dine-in or carry-out.",
-      },
-      {
-        label: NAV_LABELS.dinner,
-        href: ROUTES.dinner,
-        blurb: "Dinner plates, specials and tavern staples after 11 AM every day.",
+        blurb: "The same lunch and dinner menu — wings, flatbreads, burgers, broasted chicken and more.",
       },
       {
         label: NAV_LABELS.drinks,
@@ -101,7 +89,7 @@ export const SERVICE_INDEX_GROUPS: IndexGroup[] = [
       {
         label: NAV_LABELS.catering,
         href: ROUTES.catering,
-        blurb: "Large group pickup orders and catering for the office or family.",
+        blurb: "Large group take out orders for the office or family, ready for pickup.",
       },
     ],
   },

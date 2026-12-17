@@ -10,11 +10,11 @@ export default function CateringPage() {
         img="/assets/web/broasted-tray.jpg"
         alt="Large group catering order"
         eyebrow="Large group orders"
-        title="Catering"
-        lead="Feeding the office, the team or the whole family? We handle large group pickup orders and catering."
+        title="Large Group Take Out"
+        lead="Feeding the office, the team or the whole family? We handle large group take out orders ready for pickup."
         actions={
           <Link className="btn btn-green" href="/contact?inq=Catering">
-            Start a catering inquiry
+            Start a take out inquiry
           </Link>
         }
       />
@@ -25,7 +25,8 @@ export default function CateringPage() {
             <div className="eyebrow">Crowd favorites</div>
             <h2 className="display ev-title">What we send out</h2>
             <p className="ev-lead">
-              Wings, flatbreads, broasted chicken and more, packed up and ready for pickup.
+              Broasted chicken, pizzas, and boneless or traditional wings in large group orders,
+              packed up and ready for pickup.
             </p>
           </div>
           <div className="ev-grid ev-grid-3">
@@ -95,7 +96,7 @@ export default function CateringPage() {
         <div className="ev-cta-band-shade" />
         <div className="wrap ev-cta-band-inner">
           <div>
-            <h2 className="display ev-cta-band-title">Start a catering order</h2>
+            <h2 className="display ev-cta-band-title">Start a large group take out order</h2>
             <p>
               Tell us your date, headcount and what you are craving. We will follow up to plan the
               pickup.

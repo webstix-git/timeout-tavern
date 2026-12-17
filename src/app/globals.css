@@ -1382,11 +1382,25 @@ img {
 
 .weekly-feature-deal {
   display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   column-gap: 16px;
   align-items: start;
   padding: 14px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.weekly-feature-deal:has(.weekly-feature-big.is-time) {
+  align-items: center;
+}
+
+.weekly-feature-deal:has(.weekly-feature-big.is-time) .weekly-feature-copy {
+  padding-top: 0;
+  justify-content: center;
+}
+
+.weekly-feature-deal:has(.weekly-feature-big.is-time) .weekly-feature-label {
+  line-height: 1;
+  padding-top: 0;
 }
 
 .weekly-feature-big {
@@ -1406,14 +1420,24 @@ img {
 
 .weekly-feature-big.is-time {
   font-size: 18px;
-  white-space: normal;
+  white-space: nowrap;
+  line-height: 1;
+  min-height: 0;
 }
 
+.weekly-feature-big.is-time .weekly-time {
+  font-size: 18px;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Match Antonio cap height — SVG clock face sits inset in the viewBox */
 .weekly-feature-big.is-time .weekly-time-icon {
-  width: 14px;
-  height: 14px;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
 }
-
 
 .weekly-feature-copy {
   display: flex;
@@ -1436,22 +1460,34 @@ img {
   color: #c9cdea;
 }
 
+.weekly-feature-note .weekly-time {
+  font-size: 16px;
+  font-weight: 700;
+  gap: 6px;
+}
+
+.weekly-feature-note .weekly-time-icon {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+}
+
 .weekly-time {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  line-height: 1;
 }
 
 .weekly-time-icon {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
   flex: none;
   opacity: 0.9;
-}
-
-.weekly-feature-big .weekly-time-icon {
-  width: 18px;
-  height: 18px;
+  display: block;
 }
 
 .weekly-feature-foot .weekly-time {
@@ -4245,6 +4281,20 @@ a.about-fact-value:hover {
 .menu-card-bannered .menu-card-strip {
   margin-top: 12px;
   margin-bottom: 14px;
+}
+
+.menu-card-burgers .menu-card-strip {
+  height: 160px;
+}
+
+.menu-card-burgers .menu-card-strip img {
+  object-position: 78% 74%;
+}
+
+@media (max-width: 640px) {
+  .menu-card-burgers .menu-card-strip {
+    height: 120px;
+  }
 }
 
 @media (max-width: 640px) {
