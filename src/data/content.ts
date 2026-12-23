@@ -658,8 +658,8 @@ export const EXPERIENCES = [
     when: "Fall & winter",
     title: "Bingo & Meat Raffles",
     text: "Seasonal fun in the fall and winter. Bingo and a meat raffle.",
-    img: "/assets/web/cans.jpg",
-    alt: "Drinks at TimeOut Tavern",
+    img: "/assets/web/lifestyle/meat-raffle.jpg",
+    alt: "Meat raffle prize wheel and meat prizes at TimeOut Tavern",
   },
   {
     when: "Sat & Sun · 11 AM-2 PM",
@@ -771,7 +771,7 @@ export const EVENT_TYPES = [
   {
     title: "Corporate events",
     text: "Team lunches, after-work gatherings and client get-togethers, with the full menu or a group order.",
-    img: "/assets/web/chef-salad.jpg",
+    img: "/assets/web/store/corporate-events.jpg",
   },
   {
     title: "Team parties",
@@ -781,7 +781,8 @@ export const EVENT_TYPES = [
   {
     title: "Game-day gatherings",
     text: "Sports on every TV and Barstool Bingo during Viking football games.",
-    img: "/assets/web/bourbons.jpg",
+    img: "/assets/web/lifestyle/schmittfaced-02.jpg",
+    imgPosition: "10% 10%",
   },
 ];
 

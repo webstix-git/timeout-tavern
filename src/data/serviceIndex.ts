@@ -176,8 +176,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     title: "Bingo & meat raffles",
     text: "Seasonal fun in the fall and winter.",
-    img: "/assets/web/store/dining-room.jpg",
-    alt: "TimeOut dining room for gatherings",
+    img: "/assets/web/lifestyle/meat-raffle.jpg",
+    alt: "Meat raffle prize wheel and meat prizes at TimeOut Tavern",
   },
   {
     title: "Family friendly",

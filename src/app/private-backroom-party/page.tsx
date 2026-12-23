@@ -35,8 +35,8 @@ export default function PrivateBackroomPartyPage() {
           </div>
           <div className="ev-media">
             <img
-              src="/assets/web/store/interior-mural.jpg"
-              alt="Inside TimeOut Tavern private party area"
+              src="/assets/web/store/backroom-crowd.jpg"
+              alt="Group gathered in the TimeOut Tavern backroom watching games on TV"
               loading="lazy"
             />
           </div>
@@ -57,7 +57,12 @@ export default function PrivateBackroomPartyPage() {
             {EVENT_TYPES.map((item) => (
               <article key={item.title} className="ev-card ev-card-compact">
                 <div className="ev-card-media">
-                  <img src={item.img} alt={item.title} loading="lazy" />
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    loading="lazy"
+                    style={item.imgPosition ? { objectPosition: item.imgPosition } : undefined}
+                  />
                 </div>
                 <div className="ev-card-body">
                   <h3 className="display ev-card-title">{item.title}</h3>

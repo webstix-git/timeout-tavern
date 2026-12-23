@@ -31,7 +31,12 @@ export default function EventsPage() {
             {EVENT_TYPES.map((item) => (
               <article key={item.title} className="ev-card ev-card-compact">
                 <div className="ev-card-media">
-                  <img src={item.img} alt={item.title} loading="lazy" />
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    loading="lazy"
+                    style={item.imgPosition ? { objectPosition: item.imgPosition } : undefined}
+                  />
                 </div>
                 <div className="ev-card-body">
                   <h3 className="display ev-card-title">{item.title}</h3>
