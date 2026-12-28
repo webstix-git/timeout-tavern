@@ -107,7 +107,7 @@ export default function CateringPage() {
               </Link>
               <a className="btn btn-ghost" href="tel:5078954239">
                 <PhoneIcon className="btn-icon" />
-                (507) 895-4239
+                507-895-4239
               </a>
             </div>
           </div>

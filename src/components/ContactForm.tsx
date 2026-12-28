@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { FormEvent, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import PhoneIcon from "@/components/PhoneIcon";
+import { ROUTES } from "@/data/content";
 
 const SERVICES = [
   "General",
@@ -13,6 +14,8 @@ const SERVICES = [
 
 type Service = (typeof SERVICES)[number];
 
+type RequiredField = { name: string; label: string };
+
 function FieldLabel({ children, required }: { children: string; required?: boolean }) {
   return (
     <span>
@@ -22,19 +25,77 @@ function FieldLabel({ children, required }: { children: string; required?: boole
   );
 }
 
+function requiredFieldsFor(service: string): RequiredField[] {
+  const isEvent = service === "Private Event" || service === "Corporate Event";
+  const isCatering = service === "Catering";
+  return [
+    { name: "name", label: "Name" },
+    { name: "phone", label: "Phone number" },
+    { name: "email", label: "Email" },
+    { name: "service", label: "Service" },
+    ...(isEvent || isCatering
+      ? [
+          { name: "date", label: isCatering ? "Pickup date" : "Event date" },
+          { name: "guests", label: isCatering ? "Headcount" : "Number of guests" },
+        ]
+      : []),
+    ...(isEvent ? [{ name: "setup", label: "Preferred setup" }] : []),
+    { name: "message", label: "Message" },
+  ];
+}
+
+function listLabels(labels: string[]) {
+  if (labels.length < 2) return labels.join("");
+  return `${labels.slice(0, -1).join(", ")} and ${labels[labels.length - 1]}`;
+}
+
+function validate(form: HTMLFormElement) {
+  const data = new FormData(form);
+  const value = (name: string) => String(data.get(name) ?? "").trim();
+  const missing = requiredFieldsFor(value("service")).filter((field) => !value(field.name));
+  const invalid: RequiredField[] = [];
+  const email = form.elements.namedItem("email") as HTMLInputElement | null;
+  if (value("email") && email && !email.validity.valid) {
+    invalid.push({ name: "email", label: "Email" });
+  }
+  const guests = form.elements.namedItem("guests") as HTMLInputElement | null;
+  if (guests && value("guests") && !guests.validity.valid) {
+    const field = requiredFieldsFor(value("service")).find((f) => f.name === "guests");
+    if (field) invalid.push(field);
+  }
+  return { missing, invalid };
+}
+
 export default function ContactForm() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const initial = searchParams.get("inq");
-  const start: Service = SERVICES.includes(initial as Service)
-    ? (initial as Service)
-    : "General";
+  const start: Service | "" = SERVICES.includes(initial as Service) ? (initial as Service) : "";
 
-  const [service, setService] = useState<Service>(start);
-  const [sent, setSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [service, setService] = useState<Service | "">(start);
+  const [attempted, setAttempted] = useState(false);
+  const [errors, setErrors] = useState<{ missing: RequiredField[]; invalid: RequiredField[] }>({
+    missing: [],
+    invalid: [],
+  });
+  const [sending, startSending] = useTransition();
 
   useEffect(() => {
     setService(start);
   }, [start]);
+
+  useEffect(() => {
+    if (attempted && formRef.current) setErrors(validate(formRef.current));
+  }, [service, attempted]);
+
+  useEffect(() => {
+    if (!attempt || !errorRef.current) return;
+    errorRef.current.focus({ preventScroll: true });
+    errorRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [attempt]);
 
   const isEvent = service === "Private Event" || service === "Corporate Event";
   const isCatering = service === "Catering";
@@ -49,32 +110,32 @@ export default function ContactForm() {
   const dateLabel = isCatering ? "Pickup date" : "Event date";
   const guestsLabel = isCatering ? "Headcount" : "Number of guests";
 
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    setSent(true);
-    window.scrollTo(0, 0);
-  }
+  const errorMessages = [
+    errors.missing.length ? `Please fill: ${listLabels(errors.missing.map((f) => f.label))}` : "",
+    errors.invalid.length
+      ? `Please enter a valid ${listLabels(errors.invalid.map((f) => f.label))}`
+      : "",
+  ].filter(Boolean);
 
-  if (sent) {
-    return (
-      <div className="contact-form-card">
-        <div className="contact-form-thanks">
-          <h2 className="display contact-form-title">Thanks!</h2>
-          <p className="contact-form-thanks-lead">
-            We got your {service.toLowerCase()} message and will get back to you soon. Need an
-            answer fast? Call{" "}
-            <a className="phone-link" href="tel:5078954239">
-              <PhoneIcon className="phone-link-icon" />
-              (507) 895-4239
-            </a>
-            .
-          </p>
-          <button type="button" className="btn btn-outline" onClick={() => setSent(false)}>
-            Send another
-          </button>
-        </div>
-      </div>
-    );
+  const fieldState = (name: string) =>
+    [...errors.missing, ...errors.invalid].some((f) => f.name === name)
+      ? { "aria-invalid": true, "aria-describedby": "contact-form-error" }
+      : {};
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (sending) return;
+    const form = e.currentTarget;
+    const result = validate(form);
+    setAttempted(true);
+    setErrors(result);
+    if (result.missing.length || result.invalid.length) {
+      setAttempt((n) => n + 1);
+      return;
+    }
+    startSending(() => {
+      router.push(ROUTES.thankYou);
+    });
   }
 
   return (
@@ -87,7 +148,7 @@ export default function ContactForm() {
         For a quick answer, call{" "}
         <a className="phone-link" href="tel:5078954239">
           <PhoneIcon className="phone-link-icon" />
-          (507) 895-4239
+          507-895-4239
         </a>
         .
       </p>
@@ -96,20 +157,42 @@ export default function ContactForm() {
         Fields marked with an asterisk (<span className="contact-required">*</span>) are required.
       </p>
 
-      <form className="contact-form" onSubmit={onSubmit} noValidate={false}>
+      <form
+        ref={formRef}
+        className="contact-form"
+        onSubmit={onSubmit}
+        onInput={(e) => {
+          if (attempted) setErrors(validate(e.currentTarget));
+        }}
+        noValidate
+      >
+        {errorMessages.length ? (
+          <div
+            ref={errorRef}
+            id="contact-form-error"
+            className="contact-form-error"
+            role="alert"
+            tabIndex={-1}
+          >
+            {errorMessages.map((message) => (
+              <p key={message}>{message}</p>
+            ))}
+          </div>
+        ) : null}
+
         <label className="contact-field">
           <FieldLabel required>Name</FieldLabel>
-          <input required name="name" autoComplete="name" />
+          <input required name="name" autoComplete="name" {...fieldState("name")} />
         </label>
 
         <label className="contact-field">
-          <FieldLabel>Phone</FieldLabel>
-          <input type="tel" name="phone" autoComplete="tel" />
+          <FieldLabel required>Phone number</FieldLabel>
+          <input type="tel" required name="phone" autoComplete="tel" {...fieldState("phone")} />
         </label>
 
         <label className="contact-field contact-field-full">
           <FieldLabel required>Email</FieldLabel>
-          <input type="email" required name="email" autoComplete="email" />
+          <input type="email" required name="email" autoComplete="email" {...fieldState("email")} />
         </label>
 
         <label className="contact-field contact-field-full">
@@ -119,7 +202,11 @@ export default function ContactForm() {
             value={service}
             onChange={(e) => setService(e.target.value as Service)}
             required
+            {...fieldState("service")}
           >
+            <option value="" disabled>
+              Choose one
+            </option>
             {SERVICES.map((option) => (
               <option key={option} value={option}>
                 {option}
@@ -132,11 +219,11 @@ export default function ContactForm() {
           <>
             <label className="contact-field">
               <FieldLabel required>{dateLabel}</FieldLabel>
-              <input type="date" name="date" required />
+              <input type="date" name="date" required {...fieldState("date")} />
             </label>
             <label className="contact-field">
               <FieldLabel required>{guestsLabel}</FieldLabel>
-              <input type="number" min={1} name="guests" required />
+              <input type="number" min={1} name="guests" required {...fieldState("guests")} />
             </label>
           </>
         ) : null}
@@ -151,7 +238,7 @@ export default function ContactForm() {
         {isEvent ? (
           <label className="contact-field contact-field-full">
             <FieldLabel required>Preferred setup</FieldLabel>
-            <select name="setup" defaultValue="" required>
+            <select name="setup" defaultValue="" required {...fieldState("setup")}>
               <option value="" disabled>
                 Choose one
               </option>
@@ -164,12 +251,18 @@ export default function ContactForm() {
 
         <label className="contact-field contact-field-full">
           <FieldLabel required>Message</FieldLabel>
-          <textarea rows={5} name="message" placeholder={placeholder} required />
+          <textarea
+            rows={5}
+            name="message"
+            placeholder={placeholder}
+            required
+            {...fieldState("message")}
+          />
         </label>
 
         <div className="contact-form-actions">
-          <button className="btn btn-navy" type="submit">
-            Send message
+          <button className="btn btn-navy" type="submit" disabled={sending}>
+            {sending ? "Sending…" : "Send message"}
           </button>
         </div>
       </form>

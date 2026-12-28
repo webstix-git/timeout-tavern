@@ -36,9 +36,8 @@ export const SITEMAP_GROUPS: IndexGroup[] = [
   {
     title: "Gatherings",
     links: [
-      { label: NAV_LABELS.events, href: ROUTES.events },
+      { label: NAV_LABELS.backroomParty, href: ROUTES.backroomParty },
       { label: NAV_LABELS.dining, href: ROUTES.dining },
-      { label: NAV_LABELS.corporate, href: ROUTES.corporate },
       { label: NAV_LABELS.catering, href: ROUTES.catering },
     ],
   },
@@ -72,19 +71,14 @@ export const SERVICE_INDEX_GROUPS: IndexGroup[] = [
     title: "Gatherings",
     links: [
       {
-        label: NAV_LABELS.events,
-        href: ROUTES.events,
-        blurb: "Birthdays, showers, team parties and private gatherings.",
+        label: NAV_LABELS.backroomParty,
+        href: ROUTES.backroomParty,
+        blurb: "Birthdays, showers, team parties and corporate gatherings.",
       },
       {
         label: NAV_LABELS.dining,
         href: ROUTES.dining,
         blurb: "Book the back dining room for a private meal.",
-      },
-      {
-        label: NAV_LABELS.corporate,
-        href: ROUTES.corporate,
-        blurb: "Team lunches, client dinners and after-work gatherings.",
       },
       {
         label: NAV_LABELS.catering,

@@ -11,7 +11,7 @@ const SERVICES = [
     text: "Book the back dining room for birthdays, team parties, showers and corporate gatherings. Fit for any size party, big or small.",
     uses: ["Birthdays", "Team parties", "Showers", "Corporate gatherings"],
     cta: "Plan an event",
-    href: "/events",
+    href: "/private-backroom-party",
     chip: "lime" as const,
   },
   {
@@ -125,7 +125,7 @@ export default function EventsCatering() {
             <span>Questions? Call</span>
             <a href="tel:5078954239">
               <PhoneIcon className="events-catering-contact-icon" />
-              (507) 895-4239
+              507-895-4239
             </a>
             <span className="events-catering-contact-sep">or email</span>
             <a href="mailto:hailey@schmittystimeout.com">

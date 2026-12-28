@@ -22,7 +22,7 @@ export default function SitemapPage() {
       />
 
       <section className="index-page section">
-        <div className="wrap">
+        <div className="wrap index-groups-simple">
           <IndexGroups groups={SITEMAP_GROUPS} variant="simple" />
         </div>
       </section>

@@ -12,7 +12,7 @@ export const SERVICE_INDEX_META = {
   region: "MN",
   postalCode: "55947",
   country: "US",
-  phoneDisplay: "(507) 895-4239",
+  phoneDisplay: "507-895-4239",
   phoneTel: "5078954239",
   email: "hailey@schmittystimeout.com",
   hoursSummary: "Open every day at 11 AM",
@@ -114,9 +114,9 @@ export type GatherItem = {
 
 export const GATHER_ITEMS: GatherItem[] = [
   {
-    title: "Private events",
-    text: "Birthdays, showers, anniversaries, graduations, and team parties. Fit for big or small.",
-    href: ROUTES.events,
+    title: "Private Backroom Party",
+    text: "Birthdays, showers, anniversaries, graduations, team parties, and corporate gatherings. Fit for big or small.",
+    href: ROUTES.backroomParty,
     cta: "Plan an event",
     img: "/assets/web/store/dining-room.jpg",
     alt: "Private dining room at TimeOut Tavern",
@@ -128,14 +128,6 @@ export const GATHER_ITEMS: GatherItem[] = [
     cta: "See the room",
     img: "/assets/web/store/interior-mural.jpg",
     alt: "TimeOut Tavern interior",
-  },
-  {
-    title: "Corporate gatherings",
-    text: "Team lunches, after-work get-togethers, and client dinners. Work hard, take a TimeOut.",
-    href: ROUTES.corporate,
-    cta: "Plan corporate",
-    img: "/assets/web/razmataz.jpg",
-    alt: "Cocktails for a corporate gathering",
   },
   {
     title: "Large Group Take Out",
@@ -200,9 +192,8 @@ export const OFFER_QUICK_LINKS = [
   { label: NAV_LABELS.menu, href: ROUTES.menu },
   { label: NAV_LABELS.drinks, href: ROUTES.drinks },
   { label: NAV_LABELS.specials, href: ROUTES.specials },
-  { label: NAV_LABELS.events, href: ROUTES.events },
+  { label: NAV_LABELS.backroomParty, href: ROUTES.backroomParty },
   { label: NAV_LABELS.dining, href: ROUTES.dining },
-  { label: NAV_LABELS.corporate, href: ROUTES.corporate },
   { label: NAV_LABELS.catering, href: ROUTES.catering },
   { label: NAV_LABELS.gifts, href: ROUTES.gifts },
   { label: NAV_LABELS.contact, href: ROUTES.contact },

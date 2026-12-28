@@ -17,7 +17,7 @@ export default function ContactPage() {
           <>
             <a className="btn btn-green" href="tel:5078954239">
               <PhoneIcon className="btn-icon" />
-              (507) 895-4239
+              507-895-4239
             </a>
             <a className="btn btn-ghost" href={ORDER_URL} target="_blank" rel="noreferrer">
               Order online
@@ -66,7 +66,7 @@ export default function ContactPage() {
                   </span>
                   <span className="contact-info-copy">
                     <span className="contact-info-label">Phone</span>
-                    <span className="contact-info-value">(507) 895-4239</span>
+                    <span className="contact-info-value">507-895-4239</span>
                   </span>
                 </a>
 

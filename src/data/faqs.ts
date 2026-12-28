@@ -39,7 +39,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
           value:
             "We're open every day at 11 AM. Kitchen and bar stay busy into the night - call ",
         },
-        { type: "link", href: "tel:5078954239", label: "(507) 895-4239" },
+        { type: "link", href: "tel:5078954239", label: "507-895-4239" },
         { type: "text", value: " if you want to confirm for a late visit." },
       ]),
       faq("Where are you located?", [
@@ -130,7 +130,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
           type: "text",
           value: " with your date and headcount, or call us to lock it in. See ",
         },
-        { type: "link", href: ROUTES.events, label: "Private Events" },
+        { type: "link", href: ROUTES.backroomParty, label: "Private Backroom Party" },
         { type: "text", value: " and " },
         { type: "link", href: ROUTES.dining, label: "Private Dining Rooms" },
         { type: "text", value: " for more." },
@@ -154,7 +154,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
     items: [
       faq("How do I get in touch?", [
         { type: "text", value: "Call " },
-        { type: "link", href: "tel:5078954239", label: "(507) 895-4239" },
+        { type: "link", href: "tel:5078954239", label: "507-895-4239" },
         { type: "text", value: ", email " },
         {
           type: "link",

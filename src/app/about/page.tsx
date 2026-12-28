@@ -86,7 +86,7 @@ export default function AboutUsPage() {
                 </span>
                 <span className="about-fact-copy">
                   <span className="about-fact-label">Call</span>
-                  <span className="about-fact-value">(507) 895-4239</span>
+                  <span className="about-fact-value">507-895-4239</span>
                 </span>
               </a>
 

@@ -31,6 +31,10 @@ function crumbsFor(pathname: string): Crumb[] | null {
     }
   }
 
+  if (key === "thankYou") {
+    crumbs.push({ href: ROUTES.contact, label: NAV_LABELS.contact });
+  }
+
   crumbs.push({ href: ROUTES[key], label: NAV_LABELS[key] });
   return crumbs;
 }

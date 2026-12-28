@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FEATURED_REVIEWS, GOOGLE_REVIEWS, reviewExcerpt } from "@/data/reviews";
+import { FEATURED_REVIEWS, GOOGLE_REVIEWS, reviewExcerpt, type GoogleReview } from "@/data/reviews";
 import { ROUTES } from "@/data/content";
 
 function Stars({ rating }: { rating: number }) {
@@ -43,9 +43,39 @@ function GoogleMark({ className = "" }: { className?: string }) {
   );
 }
 
+function ReviewCard({ review }: { review: GoogleReview }) {
+  const excerpt = reviewExcerpt(review.text);
+  return (
+    <article className="gr-card gr-card-even">
+      <div className="gr-card-top">
+        <Stars rating={review.rating} />
+        <GoogleMark className="gr-card-mark" />
+      </div>
+      {excerpt ? (
+        <p className="gr-card-text">{excerpt}</p>
+      ) : (
+        <p className="gr-card-text gr-card-text-stars-only">
+          Rated {review.rating} out of 5 on Google
+        </p>
+      )}
+      <div className="gr-card-foot">
+        <div className="gr-avatar" aria-hidden="true">
+          {review.name.charAt(0)}
+        </div>
+        <div>
+          <strong>{review.name}</strong>
+          <span>{review.when}</span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function GoogleReviews() {
   const widgetId = process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_WIDGET_ID;
   const homeReviews = FEATURED_REVIEWS.slice(0, 9);
+  const writtenReviews = homeReviews.filter((review) => reviewExcerpt(review.text));
+  const ratingReviews = homeReviews.filter((review) => !reviewExcerpt(review.text));
 
   return (
     <section className="gr-section" aria-labelledby="google-reviews-title">
@@ -86,38 +116,20 @@ export default function GoogleReviews() {
             <div className={`elfsight-app-${widgetId}`} data-elfsight-app-lazy />
           </div>
         ) : (
-          <div className="gr-grid gr-grid-home">
-            {homeReviews.map((review) => {
-              const excerpt = reviewExcerpt(review.text);
-              return (
-                <article
-                  key={`${review.name}-${review.when}`}
-                  className="gr-card gr-card-even"
-                >
-                  <div className="gr-card-top">
-                    <Stars rating={review.rating} />
-                    <GoogleMark className="gr-card-mark" />
-                  </div>
-                  {excerpt ? (
-                    <p className="gr-card-text">{excerpt}</p>
-                  ) : (
-                    <p className="gr-card-text gr-card-text-stars-only">
-                      Rated {review.rating} out of 5 on Google
-                    </p>
-                  )}
-                  <div className="gr-card-foot">
-                    <div className="gr-avatar" aria-hidden="true">
-                      {review.name.charAt(0)}
-                    </div>
-                    <div>
-                      <strong>{review.name}</strong>
-                      <span>{review.when}</span>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <>
+            <div className="gr-grid gr-grid-home">
+              {writtenReviews.map((review) => (
+                <ReviewCard key={`${review.name}-${review.when}`} review={review} />
+              ))}
+            </div>
+            {ratingReviews.length > 0 ? (
+              <div className="gr-grid gr-grid-home gr-grid-home-ratings">
+                {ratingReviews.map((review) => (
+                  <ReviewCard key={`${review.name}-${review.when}`} review={review} />
+                ))}
+              </div>
+            ) : null}
+          </>
         )}
 
         <div className="gr-actions">

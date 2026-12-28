@@ -46,7 +46,7 @@ export default function FaqPage() {
               Contact us
             </Link>
             <a className="btn btn-ghost" href="tel:5078954239">
-              Call (507) 895-4239
+              Call 507-895-4239
             </a>
           </>
         }
@@ -80,7 +80,7 @@ export default function FaqPage() {
               Contact us
             </Link>
             <a className="btn btn-ghost" href="tel:5078954239">
-              Call (507) 895-4239
+              Call 507-895-4239
             </a>
           </div>
         </div>

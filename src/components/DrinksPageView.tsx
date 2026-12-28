@@ -279,7 +279,7 @@ export default function DrinksPageView() {
               </a>
               <a className="btn drinks-visit-phone" href="tel:5078954239">
                 <PhoneIcon className="btn-icon" />
-                (507) 895-4239
+                507-895-4239
               </a>
             </div>
           </div>

@@ -4,7 +4,7 @@ import { EVENT_TYPES, ORDER_URL } from "@/data/content";
 
 export default function PrivateBackroomPartyPage() {
   return (
-    <div className="ev-page ev-page-white-top">
+    <div className="ev-page">
       <PageHero
         img="/assets/web/store/dining-room.jpg"
         alt="Backroom at TimeOut Tavern set up for a private party"

@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
         destination: "/about",
         permanent: true,
       },
+      {
+        source: "/events",
+        destination: "/private-backroom-party",
+        permanent: true,
+      },
+      {
+        source: "/corporate",
+        destination: "/private-backroom-party",
+        permanent: true,
+      },
     ];
   },
 };

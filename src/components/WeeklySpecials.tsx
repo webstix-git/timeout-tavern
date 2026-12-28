@@ -151,7 +151,7 @@ export default function WeeklySpecials() {
               )}
               <a className="btn weekly-feature-call" href="tel:5078954239">
                 <PhoneIcon className="btn-icon" />
-                Call (507) 895-4239
+                Call 507-895-4239
               </a>
             </div>
 

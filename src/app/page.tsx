@@ -85,7 +85,7 @@ export default function HomePage() {
             </a>
             <a className="btn btn-ghost" href="tel:5078954239">
               <PhoneIcon className="btn-icon" />
-              (507) 895-4239
+              507-895-4239
             </a>
           </div>
           <Link
@@ -119,8 +119,10 @@ export default function HomePage() {
             <div className="eyebrow">Why locals keep coming back</div>
             <h2 className="display why-tavern-title">
               <span className="why-tavern-title-line">Come for the food.</span>
-              <span className="why-tavern-title-line">Stay for the</span>
-              <span className="why-tavern-title-line">atmosphere.</span>
+              <span className="why-tavern-title-group">
+                <span className="why-tavern-title-line">Stay for the</span>{" "}
+                <span className="why-tavern-title-line">atmosphere.</span>
+              </span>
             </h2>
             <p className="why-tavern-lead">
               Homemade sauces, sports on every TV, and a seat waiting. Open every day since 2014.
@@ -131,7 +133,7 @@ export default function HomePage() {
               </a>
               <a className="btn why-tavern-call" href="tel:5078954239">
                 <PhoneIcon className="btn-icon" />
-                (507) 895-4239
+                507-895-4239
               </a>
             </div>
           </div>

@@ -85,12 +85,11 @@ export const ROUTES = {
   dinner: "/dinner",
   drinks: "/drinks",
   specials: "/specials",
-  events: "/events",
   backroomParty: "/private-backroom-party",
   dining: "/dining",
-  corporate: "/corporate",
   catering: "/catering",
   contact: "/contact",
+  thankYou: "/thank-you",
   gifts: "/gifts",
   sitemap: "/sitemap",
   privacy: "/privacy-policy",
@@ -111,12 +110,11 @@ export const NAV_LABELS: Record<RouteKey, string> = {
   dinner: "Lunch/Dinner Menu",
   drinks: "Cocktails & Spirits",
   specials: "Happy Hour Specials",
-  events: "Private Events",
   backroomParty: "Private Backroom Party",
   dining: "Private Dining Rooms",
-  corporate: "Corporate Events",
   catering: "Large Group Take Out",
   contact: "Contact Us",
+  thankYou: "Thank You",
   gifts: "Gift Cards",
   sitemap: "Sitemap",
   privacy: "Privacy Policy",
@@ -786,30 +784,6 @@ export const EVENT_TYPES = [
   },
 ];
 
-export const EVENTS_PATHS = [
-  {
-    title: "Private Dining Rooms",
-    text: "Reserve the back dining room for your group. Fit for any size party, big or small.",
-    img: "/assets/web/store/dining-room.jpg",
-    href: "/dining",
-    cta: "See the room",
-  },
-  {
-    title: "Corporate Events",
-    text: "Team lunches, client dinners and after-work gatherings, dine-in or pickup.",
-    img: "/assets/web/razmataz.jpg",
-    href: "/corporate",
-    cta: "Plan corporate",
-  },
-  {
-    title: "Large Group Take Out",
-    text: "Large group pickup orders of wings, flatbreads, broasted chicken and more.",
-    img: "/assets/web/broasted-tray.jpg",
-    href: "/catering",
-    cta: "View take out options",
-  },
-] as const;
-
 export const CATERING_ITEMS = [
   {
     title: "Broasted Chicken",
@@ -904,11 +878,11 @@ export const DINING_PATHS = [
     cta: "See catering",
   },
   {
-    title: "Corporate gatherings",
-    text: "Team lunches, client dinners and after-work gatherings for the office.",
-    img: "/assets/web/chef-salad.jpg",
-    href: "/corporate",
-    cta: "Plan corporate",
+    title: "Private Backroom Party",
+    text: "Host birthdays, team celebrations and corporate gatherings in our private backroom.",
+    img: "/assets/web/store/backroom-crowd.jpg",
+    href: "/private-backroom-party",
+    cta: "See the backroom",
   },
 ];
 
@@ -916,53 +890,6 @@ export const DINING_STEPS = [
   { n: "1", t: "Send a request", d: "Tell us your date, time and how many guests are coming." },
   { n: "2", t: "Plan the menu", d: "Order from the full menu on the day or set up a group order ahead of time." },
   { n: "3", t: "Enjoy the room", d: "Arrive, settle in and let us take care of the rest." },
-];
-
-export const CORPORATE_TYPES = [
-  {
-    title: "Team lunches",
-    img: "/assets/web/steak-salad.jpg",
-    text: "Salads, wraps and sandwiches for the lunch hour, dine-in or pickup.",
-  },
-  {
-    title: "After-work gatherings",
-    img: "/assets/web/bourbons.jpg",
-    text: "Craft taps, bourbon and shareable flatbreads to close out the week.",
-  },
-  {
-    title: "Client get-togethers",
-    img: "/assets/web/razmataz.jpg",
-    text: "Host clients in the back dining room with signature cocktails.",
-  },
-  {
-    title: "Office catering",
-    img: "/assets/web/tatonka-flatbread.jpg",
-    text: "Large group pickup orders of wings, flatbreads and more.",
-  },
-];
-
-export const CORPORATE_PATHS = [
-  {
-    title: "Private dining",
-    text: "Reserve the back dining room for client dinners and team parties.",
-    img: "/assets/web/store/dining-room.jpg",
-    href: "/dining",
-    cta: "See the room",
-  },
-  {
-    title: "Office catering",
-    text: "Large pickup orders of wings, flatbreads, broasted chicken and more.",
-    img: "/assets/web/tatonka-flatbread.jpg",
-    href: "/catering",
-    cta: "See catering",
-  },
-  {
-    title: "Full menu",
-    text: "Order from the full menu on the day, or set up a group order ahead of time.",
-    img: "/assets/web/burger.jpg",
-    href: "/menu",
-    cta: "View the menu",
-  },
 ];
 
 export function getTodaySpecial() {

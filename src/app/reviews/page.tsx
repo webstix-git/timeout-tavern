@@ -70,11 +70,10 @@ export default function ReviewsPage() {
             <div>
               <div className="eyebrow">Guest feedback</div>
               <h2 id="reviews-page-title" className="display gr-title">
-                Newest Google reviews
+                Recent 5-star reviews
               </h2>
               <p className="gr-lead">
-                Exactly as guests posted — star ratings, written comments, or both — in newest
-                order from our Google listing.
+                Exactly as guests posted — written comments first, followed by star ratings.
               </p>
             </div>
 

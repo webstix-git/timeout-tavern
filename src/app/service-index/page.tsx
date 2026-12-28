@@ -40,7 +40,7 @@ function jsonLd() {
         description:
           "Local bar & grill in La Crescent, MN with sports on every TV, award-winning wings, signature cocktails, private dining, and catering pickup. Open every day at 11 AM. Est. 2014.",
         url: "https://www.schmittystimeout.com/",
-        telephone: "+1-507-895-4239",
+        telephone: "507-895-4239",
         email: SERVICE_INDEX_META.email,
         foundingDate: SERVICE_INDEX_META.established,
         address: {

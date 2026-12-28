@@ -9,13 +9,15 @@ export default function GiftCards() {
   const [amount, setAmount] = useState(50);
 
   return (
-    <section className="wrap two-col" style={{ padding: "48px 24px 96px" }}>
+    <section className="wrap two-col gift-cards">
       <div
+        className="gift-cards-card"
         style={{
           background: "#26368c",
           borderRadius: 22,
           aspectRatio: "1.6/1",
-          padding: 30,
+          padding: "clamp(18px, 5vw, 30px)",
+          minWidth: 0,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -27,8 +29,8 @@ export default function GiftCards() {
             style={{
               background: "#fff",
               borderRadius: "50%",
-              width: 96,
-              height: 96,
+              width: "clamp(64px, 20vw, 96px)",
+              height: "clamp(64px, 20vw, 96px)",
               padding: 6,
               flex: "none",
             }}
@@ -45,12 +47,12 @@ export default function GiftCards() {
               }}
             />
           </div>
-          <div className="display" style={{ fontSize: 64, color: "#d9e36b" }}>
+          <div className="display" style={{ fontSize: "clamp(40px, 12vw, 64px)", color: "#d9e36b" }}>
             ${amount}
           </div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 12, color: "#fff" }}>
-          <div className="display" style={{ fontSize: 30 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "8px 12px", color: "#fff", marginTop: 16 }}>
+          <div className="display" style={{ fontSize: "clamp(24px, 7vw, 30px)" }}>
             TimeOut Tavern
             <br />
             Gift Card
@@ -67,7 +69,7 @@ export default function GiftCards() {
         <p style={{ fontSize: 18, color: "var(--body)", margin: "20px 0 0" }}>
           Good for food and drinks, dine-in or carry-out. Pick an amount and check out online.
         </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 26 }}>
+        <div className="gift-cards-amounts">
           {AMOUNTS.map((v) => (
             <button
               key={v}
@@ -78,7 +80,6 @@ export default function GiftCards() {
                 cursor: "pointer",
                 fontWeight: 800,
                 fontSize: 17,
-                padding: "12px 22px",
                 borderRadius: 10,
                 background: amount === v ? "#26368c" : "transparent",
                 color: amount === v ? "#fff" : "#26368c",
@@ -89,11 +90,11 @@ export default function GiftCards() {
           ))}
         </div>
         <a
-          className="btn btn-green"
+          className="btn btn-green gift-cards-buy"
           href={GIFT_CARDS_URL}
           target="_blank"
           rel="noreferrer"
-          style={{ marginTop: 26, fontSize: 15, padding: "17px 28px" }}
+          style={{ marginTop: 26, fontSize: 15, padding: "17px 28px", textAlign: "center" }}
         >
           Buy a ${amount} gift card
         </a>

@@ -57,6 +57,8 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const panelId = useId();
   const topRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const [openNav, setOpenNav] = useState<RouteKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<RouteKey | null>(null);
@@ -96,13 +98,23 @@ export default function SiteHeader() {
       if (e.key === "Escape") setMobileOpen(false);
     };
 
+    const desktop = window.matchMedia("(min-width: 1025px)");
+    const onResize = () => {
+      if (desktop.matches) setMobileOpen(false);
+    };
+
     document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onResize);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const toggle = toggleRef.current;
+    closeRef.current?.focus({ preventScroll: true });
 
     return () => {
       document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onResize);
       document.body.style.overflow = prev;
+      toggle?.focus({ preventScroll: true });
     };
   }, [mobileOpen]);
 
@@ -138,7 +150,7 @@ export default function SiteHeader() {
               </a>
               <a className="utility-item" href="tel:5078954239">
                 <PhoneIcon className="utility-icon" />
-                <span>(507) 895-4239</span>
+                <span>507-895-4239</span>
               </a>
             </div>
           </div>
@@ -194,6 +206,7 @@ export default function SiteHeader() {
                 Order Online
               </a>
               <button
+                ref={toggleRef}
                 type="button"
                 className="nav-toggle"
                 aria-expanded={mobileOpen}
@@ -209,93 +222,113 @@ export default function SiteHeader() {
               </button>
             </div>
           </div>
-
-          <div
-            id={panelId}
-            className={`mobile-nav-panel${mobileOpen ? " is-open" : ""}`}
-            hidden={!mobileOpen}
-          >
-            <nav className="mobile-nav" aria-label="Mobile primary">
-              {NAV_GROUPS.map((g) => {
-                const on = pathMatches(pathname, g.key) || g.kids.some((k) => pathMatches(pathname, k));
-                const hasKids = g.kids.length > 0;
-                const expanded = hasKids && mobileExpanded === g.key;
-
-                if (!hasKids) {
-                  return (
-                    <Link
-                      key={g.key}
-                      href={ROUTES[g.key]}
-                      className={`mobile-nav-link${on ? " active" : ""}`}
-                      onClick={closeMobile}
-                    >
-                      {g.label}
-                    </Link>
-                  );
-                }
-
-                return (
-                  <div key={g.key} className={`mobile-nav-group${expanded ? " is-open" : ""}`}>
-                    <div className="mobile-nav-group-row">
-                      <Link
-                        href={ROUTES[g.key]}
-                        className={`mobile-nav-link${on ? " active" : ""}`}
-                        onClick={closeMobile}
-                      >
-                        {g.label}
-                      </Link>
-                      <button
-                        type="button"
-                        className="mobile-nav-expand"
-                        aria-expanded={expanded}
-                        aria-label={`${expanded ? "Collapse" : "Expand"} ${g.label} submenu`}
-                        onClick={() => setMobileExpanded(expanded ? null : g.key)}
-                      >
-                        <span aria-hidden>{expanded ? "−" : "+"}</span>
-                      </button>
-                    </div>
-                    {expanded ? (
-                      <div className="mobile-nav-sub">
-                        {g.kids.map((c) => {
-                          const childOn = pathMatches(pathname, c);
-                          return (
-                            <Link
-                              key={c}
-                              href={ROUTES[c]}
-                              className={`mobile-nav-sublink${childOn ? " active" : ""}`}
-                              onClick={closeMobile}
-                            >
-                              {NAV_LABELS[c]}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })}
-              <a
-                className="btn btn-green mobile-nav-order"
-                href={ORDER_URL}
-                target="_blank"
-                rel="noreferrer"
-                onClick={closeMobile}
-              >
-                Order Online
-              </a>
-            </nav>
-          </div>
         </header>
       </div>
 
-      {mobileOpen ? (
-        <button
-          type="button"
-          className="mobile-nav-backdrop"
-          aria-label="Close menu"
-          onClick={closeMobile}
-        />
-      ) : null}
+      <button
+        type="button"
+        className={`mobile-nav-backdrop${mobileOpen ? " is-open" : ""}`}
+        aria-label="Close menu"
+        tabIndex={-1}
+        inert={!mobileOpen}
+        onClick={closeMobile}
+      />
+
+      <div
+        id={panelId}
+        className={`mobile-nav-panel${mobileOpen ? " is-open" : ""}`}
+        role="dialog"
+        aria-modal={mobileOpen || undefined}
+        aria-label="Menu"
+        inert={!mobileOpen}
+      >
+        <div className="mobile-nav-head">
+          <span className="mobile-nav-title">Menu</span>
+          <button
+            ref={closeRef}
+            type="button"
+            className="mobile-nav-close"
+            aria-label="Close menu"
+            onClick={closeMobile}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"
+              />
+            </svg>
+          </button>
+        </div>
+        <nav className="mobile-nav" aria-label="Mobile primary">
+          {NAV_GROUPS.map((g) => {
+            const on = pathMatches(pathname, g.key) || g.kids.some((k) => pathMatches(pathname, k));
+            const hasKids = g.kids.length > 0;
+            const expanded = hasKids && mobileExpanded === g.key;
+
+            if (!hasKids) {
+              return (
+                <Link
+                  key={g.key}
+                  href={ROUTES[g.key]}
+                  className={`mobile-nav-link${on ? " active" : ""}`}
+                  onClick={closeMobile}
+                >
+                  {g.label}
+                </Link>
+              );
+            }
+
+            return (
+              <div key={g.key} className={`mobile-nav-group${expanded ? " is-open" : ""}`}>
+                <div className="mobile-nav-group-row">
+                  <Link
+                    href={ROUTES[g.key]}
+                    className={`mobile-nav-link${on ? " active" : ""}`}
+                    onClick={closeMobile}
+                  >
+                    {g.label}
+                  </Link>
+                  <button
+                    type="button"
+                    className="mobile-nav-expand"
+                    aria-expanded={expanded}
+                    aria-label={`${expanded ? "Collapse" : "Expand"} ${g.label} submenu`}
+                    onClick={() => setMobileExpanded(expanded ? null : g.key)}
+                  >
+                    <span aria-hidden>{expanded ? "−" : "+"}</span>
+                  </button>
+                </div>
+                {expanded ? (
+                  <div className="mobile-nav-sub">
+                    {g.kids.map((c) => {
+                      const childOn = pathMatches(pathname, c);
+                      return (
+                        <Link
+                          key={c}
+                          href={ROUTES[c]}
+                          className={`mobile-nav-sublink${childOn ? " active" : ""}`}
+                          onClick={closeMobile}
+                        >
+                          {NAV_LABELS[c]}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+          <a
+            className="btn btn-green mobile-nav-order"
+            href={ORDER_URL}
+            target="_blank"
+            rel="noreferrer"
+            onClick={closeMobile}
+          >
+            Order Online
+          </a>
+        </nav>
+      </div>
     </>
   );
 }

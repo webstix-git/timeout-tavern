@@ -26,7 +26,7 @@ export default function NotFound() {
       />
 
       <section className="index-page section">
-        <div className="wrap">
+        <div className="wrap index-groups-simple">
           <div className="index-404-intro">
             <h2 className="display">Looking for something?</h2>
             <p>Browse the main pages below and jump to what you need.</p>

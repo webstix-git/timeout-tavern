@@ -72,7 +72,7 @@ export default function AiPolicyPage() {
             <p>
               Want to know more about how we work? Email{" "}
               <a href="mailto:hailey@schmittystimeout.com">hailey@schmittystimeout.com</a> or call{" "}
-              <a href="tel:5078954239">(507) 895-4239</a>.
+              <a href="tel:5078954239">507-895-4239</a>.
             </p>
           </div>
         </div>

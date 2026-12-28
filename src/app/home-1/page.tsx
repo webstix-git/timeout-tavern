@@ -20,7 +20,7 @@ const QUICK_ACTIONS: {
   { label: "View Menu", href: "/menu", note: "Food & drinks" },
   { label: "Order Online", href: ORDER_URL, note: "Pickup ready", external: true },
   { label: "Today's Specials", href: "/specials", note: "Daily deals" },
-  { label: "Plan an Event", href: "/events", note: "Parties & groups" },
+  { label: "Plan an Event", href: "/private-backroom-party", note: "Parties & groups" },
 ];
 
 const LIFESTYLE = {
@@ -61,9 +61,9 @@ const DRINK_SHOWCASE = [
 
 const EVENT_SERVICES = [
   {
-    title: "Private Events",
+    title: "Private Backroom Party",
     text: "Birthdays, gatherings, showers and team celebrations.",
-    href: "/events",
+    href: "/private-backroom-party",
     img: "/assets/web/pizza.jpg",
   },
   {
@@ -210,7 +210,7 @@ export default function HomeOnePage() {
                 Volleyball leagues every weeknight in summer. Barstool Bingo during Viking games,
                 bingo and a meat raffle in fall and winter.
               </p>
-              <Link className="btn btn-ghost experience-panel-btn" href="/events">
+              <Link className="btn btn-ghost experience-panel-btn" href="/private-backroom-party">
                 Events &amp; leagues
               </Link>
             </div>
@@ -262,7 +262,7 @@ export default function HomeOnePage() {
             ))}
           </div>
           <div className="home1-section-cta">
-            <Link className="btn btn-navy" href="/events">
+            <Link className="btn btn-navy" href="/private-backroom-party">
               Plan Your Event
             </Link>
           </div>
@@ -343,7 +343,7 @@ export default function HomeOnePage() {
                 <div className="home1-visit-label">Phone</div>
                 <a href="tel:5078954239" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                   <PhoneIcon className="btn-icon" />
-                  (507) 895-4239
+                  507-895-4239
                 </a>
               </div>
               <div>

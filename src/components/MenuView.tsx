@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import SiteBreadcrumb from "@/components/SiteBreadcrumb";
 import { MENU, ORDER_URL, ROUTES, type MenuSection } from "@/data/content";
@@ -322,6 +322,41 @@ function MenuSectionCard({ section }: { section: MenuSection }) {
   );
 }
 
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
+function CategoryArrow({
+  direction,
+  disabled,
+  onClick,
+}: {
+  direction: -1 | 1;
+  disabled: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="menu-mobile-arrow"
+      aria-label={direction < 0 ? "Previous categories" : "Next categories"}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d={
+            direction < 0
+              ? "M14.707 5.293a1 1 0 0 0-1.414 0l-6 6a1 1 0 0 0 0 1.414l6 6a1 1 0 1 0 1.414-1.414L9.414 12l5.293-5.293a1 1 0 0 0 0-1.414Z"
+              : "M9.293 5.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 1 1-1.414-1.414L14.586 12 9.293 6.707a1 1 0 0 1 0-1.414Z"
+          }
+        />
+      </svg>
+    </button>
+  );
+}
+
 const DEFAULT_HERO: MenuViewHero = {
   eyebrow: "Served daily from 11 AM",
   title: "Lunch/Dinner Menu",
@@ -336,7 +371,12 @@ export default function MenuView({ sections, hero, links }: MenuViewProps = {}) 
   const pageHero = hero || DEFAULT_HERO;
   const [activeId, setActiveId] = useState(menuSectionId(source[0]?.title || ""));
   const [query, setQuery] = useState("");
-  const [lockUntil, setLockUntil] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
+  const chipBarRef = useRef<HTMLDivElement>(null);
+  const sideNavRef = useRef<HTMLDivElement>(null);
+  const lockedRef = useRef(false);
+  const unlockTimer = useRef<number | undefined>(undefined);
 
   const navItems = useMemo(
     () => source.map((m) => ({ title: m.title, id: menuSectionId(m.title), g: m.g })),
@@ -353,26 +393,119 @@ export default function MenuView({ sections, hero, links }: MenuViewProps = {}) 
     [visibleSections],
   );
 
+  const releaseLockSoon = useCallback((delay: number) => {
+    window.clearTimeout(unlockTimer.current);
+    unlockTimer.current = window.setTimeout(() => {
+      lockedRef.current = false;
+    }, delay);
+  }, []);
+
+  const goToSection = useCallback(
+    (id: string) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      lockedRef.current = true;
+      releaseLockSoon(400);
+      setActiveId(id);
+      el.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+    },
+    [releaseLockSoon],
+  );
+
+  useEffect(() => () => window.clearTimeout(unlockTimer.current), []);
+
   useEffect(() => {
     const nodes = navItems
       .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => Boolean(el));
     if (!nodes.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (Date.now() < lockUntil) return;
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) setActiveId(visible[0].target.id);
-      },
-      { rootMargin: "-18% 0px -55% 0px", threshold: [0.08, 0.2, 0.4] },
-    );
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      if (lockedRef.current) return;
+      const offset = parseFloat(getComputedStyle(nodes[0]).scrollMarginTop) || 0;
+      const line = offset + 40;
+      let current = nodes[0].id;
+      for (const node of nodes) {
+        if (node.getBoundingClientRect().top <= line) current = node.id;
+        else break;
+      }
+      setActiveId(current);
+    };
 
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, [navItems, lockUntil, visibleSections]);
+    const onScroll = () => {
+      if (lockedRef.current) {
+        releaseLockSoon(150);
+        return;
+      }
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [navItems, visibleSections, releaseLockSoon]);
+
+  const syncArrows = useCallback(() => {
+    const bar = chipBarRef.current;
+    if (!bar) return;
+    setCanPrev(bar.scrollLeft > 2);
+    setCanNext(bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2);
+  }, []);
+
+  useEffect(() => {
+    const bar = chipBarRef.current;
+    if (!bar) return;
+    syncArrows();
+    const ro = new ResizeObserver(syncArrows);
+    ro.observe(bar);
+    bar.addEventListener("scroll", syncArrows, { passive: true });
+    return () => {
+      ro.disconnect();
+      bar.removeEventListener("scroll", syncArrows);
+    };
+  }, [syncArrows, visibleSections]);
+
+  useEffect(() => {
+    const bar = chipBarRef.current;
+    const centerChip = () => {
+      const chip = bar?.querySelector<HTMLElement>(".menu-mobile-chip.is-active");
+      if (bar && chip && bar.clientWidth) {
+        bar.scrollTo({
+          left: chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2,
+          behavior: scrollBehavior(),
+        });
+      }
+    };
+    centerChip();
+    let width = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      centerChip();
+    };
+    window.addEventListener("resize", onResize);
+
+    const side = sideNavRef.current;
+    const link = side?.querySelector<HTMLElement>(".menu-side-nav-link.is-active");
+    if (side && link && side.clientHeight && side.scrollHeight > side.clientHeight) {
+      const sideBox = side.getBoundingClientRect();
+      const linkBox = link.getBoundingClientRect();
+      if (linkBox.top < sideBox.top + 16 || linkBox.bottom > sideBox.bottom - 16) {
+        side.scrollTo({
+          top: side.scrollTop + linkBox.top - sideBox.top - (side.clientHeight - linkBox.height) / 2,
+          behavior: scrollBehavior(),
+        });
+      }
+    }
+    return () => window.removeEventListener("resize", onResize);
+  }, [activeId, visibleSections]);
 
   useEffect(() => {
     const cat = searchParams.get("cat");
@@ -380,23 +513,28 @@ export default function MenuView({ sections, hero, links }: MenuViewProps = {}) 
     const first = source.find((m) => m.g === cat);
     if (!first) return;
     const id = menuSectionId(first.title);
-    requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      setActiveId(id);
-    });
-  }, [searchParams, source]);
-
-  useEffect(() => {
-    setActiveId(menuSectionId(source[0]?.title || ""));
-  }, [source]);
+    requestAnimationFrame(() => goToSection(id));
+  }, [searchParams, source, goToSection]);
 
   function scrollToSection(id: string) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    setLockUntil(Date.now() + 700);
-    setActiveId(id);
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!document.getElementById(id)) return;
+    goToSection(id);
     window.history.replaceState(null, "", `#${id}`);
+  }
+
+  function stepCategories(direction: -1 | 1) {
+    const bar = chipBarRef.current;
+    if (!bar) return;
+    const starts = Array.from(bar.querySelectorAll<HTMLElement>(".menu-mobile-chip")).map(
+      (chip) => chip.offsetLeft,
+    );
+    const left = bar.scrollLeft;
+    const goal = left + direction * bar.clientWidth * 0.75;
+    const candidates = starts.filter((x) => (direction > 0 ? x > left + 1 : x < left - 1));
+    const target = candidates.length
+      ? candidates.reduce((best, x) => (Math.abs(x - goal) < Math.abs(best - goal) ? x : best))
+      : goal;
+    bar.scrollTo({ left: target, behavior: scrollBehavior() });
   }
 
   function downloadMenu() {
@@ -439,19 +577,24 @@ export default function MenuView({ sections, hero, links }: MenuViewProps = {}) 
       <SiteBreadcrumb />
 
       <nav className="menu-mobile-nav" aria-label="Menu sections">
-        <div className="wrap menu-mobile-nav-inner">
-          {navItems
-            .filter((item) => visibleIds.has(item.id))
-            .map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`menu-mobile-chip${activeId === item.id ? " is-active" : ""}`}
-                onClick={() => scrollToSection(item.id)}
-              >
-                {item.title}
-              </button>
-            ))}
+        <div className="wrap menu-mobile-nav-bar">
+          <CategoryArrow direction={-1} disabled={!canPrev} onClick={() => stepCategories(-1)} />
+          <div ref={chipBarRef} className="menu-mobile-nav-inner">
+            {navItems
+              .filter((item) => visibleIds.has(item.id))
+              .map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`menu-mobile-chip${activeId === item.id ? " is-active" : ""}`}
+                  aria-current={activeId === item.id ? "true" : undefined}
+                  onClick={() => scrollToSection(item.id)}
+                >
+                  {item.title}
+                </button>
+              ))}
+          </div>
+          <CategoryArrow direction={1} disabled={!canNext} onClick={() => stepCategories(1)} />
         </div>
       </nav>
 
@@ -492,7 +635,7 @@ export default function MenuView({ sections, hero, links }: MenuViewProps = {}) 
 
         <div className="wrap menu-layout">
           <aside className="menu-side-nav" aria-label="Menu categories">
-            <div className="menu-side-nav-inner">
+            <div ref={sideNavRef} className="menu-side-nav-inner">
               <div className="menu-side-nav-label">Categories</div>
               <label className="menu-search menu-side-search">
                 <input

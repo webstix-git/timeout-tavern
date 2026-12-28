@@ -49,8 +49,8 @@ export default function DiningPage() {
             <div className="eyebrow">Your own space</div>
             <h2 className="display ev-title ev-title-single">A room for your crowd</h2>
             <p className="ev-lead">
-              Pair the back dining room with the full menu, a large pickup order, or a corporate
-              gathering.
+              Pair the back dining room with the full menu, plan a large pickup order, or host a
+              private backroom party.
             </p>
           </div>
           <div className="ev-grid ev-grid-3">

@@ -155,7 +155,7 @@ export default function SiteFooter() {
               >
                 <path d="M22 16.9v2a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 1h2a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l2.2-2.2a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z" />
               </svg>
-              <span>(507) 895-4239</span>
+              <span>507-895-4239</span>
             </a>
             <a className="footer-visit-item footer-visit-email" href="mailto:hailey@schmittystimeout.com">
               <svg
