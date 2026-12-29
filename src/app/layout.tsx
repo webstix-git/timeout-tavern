@@ -81,6 +81,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <head>
         <meta name="google-site-verification" content="ozhxFvL2JHgBjOwaJYd6Cd2kGP1Jc53i1gZBsrISnW0" />
+        <script
+          defer
+          data-site="8c98438ed55d41a4"
+          data-endpoint="https://c--35090d08-71c8-4bb1-86cf-86e94c6a308a-prod.lovable.cloud/functions/v1/track-event"
+          src="https://midwestfamilyportal.com/track.js"
+        ></script>
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4CCN2Q3"></script>
         <script
           dangerouslySetInnerHTML={{
