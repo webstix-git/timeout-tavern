@@ -3,7 +3,8 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import PhoneIcon from "@/components/PhoneIcon";
-import { FORM_SUBMIT_URL, ROUTES } from "@/data/content";
+import TurnstileWidget from "@/components/TurnstileWidget";
+import { ROUTES } from "@/data/content";
 
 const SERVICES = [
   "General",
@@ -83,6 +84,8 @@ export default function ContactForm() {
   });
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   useEffect(() => {
     setService(start);
@@ -137,16 +140,22 @@ export default function ContactForm() {
       return;
     }
 
+    if (!turnstileToken) {
+      setSubmitError("Please complete the verification check and try again.");
+      setAttempt((n) => n + 1);
+      return;
+    }
+
     const payload = Object.fromEntries(
       [...new FormData(form).entries()].map(([key, value]) => [key, String(value).trim()]),
     );
 
     setSending(true);
     try {
-      const response = await fetch(FORM_SUBMIT_URL, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, turnstileToken }),
       });
       const body = (await response.json().catch(() => null)) as
         | { success?: boolean; error?: string; redirect_url?: string }
@@ -167,6 +176,7 @@ export default function ContactForm() {
           ? error.message
           : "Unable to send your message. Please try again or call us.",
       );
+      setTurnstileReset((n) => n + 1);
       setAttempt((n) => n + 1);
     } finally {
       setSending(false);
@@ -294,6 +304,8 @@ export default function ContactForm() {
             {...fieldState("message")}
           />
         </label>
+
+        <TurnstileWidget onToken={setTurnstileToken} resetSignal={turnstileReset} />
 
         <div className="contact-form-actions">
           <button className="btn btn-navy" type="submit" disabled={sending}>

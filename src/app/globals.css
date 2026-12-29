@@ -5857,6 +5857,11 @@ a.contact-info-item:hover .contact-info-icon {
   border-color: #c62828;
 }
 
+.contact-turnstile {
+  grid-column: 1 / -1;
+  min-height: 65px;
+}
+
 .contact-form-actions {
   grid-column: 1 / -1;
   margin-top: 4px;
