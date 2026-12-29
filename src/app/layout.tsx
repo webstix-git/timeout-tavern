@@ -80,6 +80,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <head>
+        <meta name="google-site-verification" content="ozhxFvL2JHgBjOwaJYd6Cd2kGP1Jc53i1gZBsrISnW0" />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4CCN2Q3"></script>
         <script
           dangerouslySetInnerHTML={{
