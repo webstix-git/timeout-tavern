@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { MAPS_URL, ORDER_URL, ROUTES, STORE, VALUES } from "@/data/content";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata(PAGE_SEO.ourStory);
 
 const MILESTONES = [
   {
@@ -75,7 +79,7 @@ export default function OurStoryPage() {
           <div className="about-amenity-grid">
             {VALUES.map((v) => (
               <article key={v.title} className="about-amenity">
-                <img src={v.img} alt="" loading="lazy" />
+                <img src={v.img} alt={v.title} loading="lazy" decoding="async" />
                 <div className="about-amenity-body">
                   <h3 className="display about-amenity-title">{v.title}</h3>
                   <p>{v.text}</p>
@@ -89,10 +93,10 @@ export default function OurStoryPage() {
       <section className="section story-community">
         <div className="wrap story-community-grid">
           <div className="story-photo-grid">
-            <img src="/assets/web/cans-lineup.jpg" alt="Assorted canned cocktails on the patio" />
-            <img src="/assets/web/broasted-tray.jpg" alt="Broasted chicken dinner with fries and coleslaw" />
-            <img src="/assets/web/tatonka-flatbread-board.jpg" alt="Buffalo chicken flatbread with a glass of wine" />
-            <img src="/assets/web/chef-salad-cooler.jpg" alt="Chef's salad with cucumber cooler" />
+            <img src="/assets/web/cans-lineup.jpg" alt="Assorted canned cocktails on the patio" loading="lazy" decoding="async" />
+            <img src="/assets/web/broasted-tray.jpg" alt="Broasted chicken dinner with fries and coleslaw" loading="lazy" decoding="async" />
+            <img src="/assets/web/tatonka-flatbread-board.jpg" alt="Buffalo chicken flatbread with a glass of wine" loading="lazy" decoding="async" />
+            <img src="/assets/web/chef-salad-cooler.jpg" alt="Chef's salad with cucumber cooler" loading="lazy" decoding="async" />
           </div>
           <div>
             <div className="eyebrow">Awards &amp; community</div>
@@ -114,6 +118,9 @@ export default function OurStoryPage() {
             <div className="about-actions">
               <Link className="btn btn-navy" href={ROUTES.aboutus}>
                 Back to About Us
+              </Link>
+              <Link className="btn btn-outline" href={ROUTES.menu}>
+                View menu
               </Link>
               <Link className="btn btn-green" href={ROUTES.contact}>
                 Contact Us

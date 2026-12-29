@@ -4,12 +4,9 @@ import FaqSection from "@/components/FaqSection";
 import PageHero from "@/components/PageHero";
 import { ROUTES, STORE } from "@/data/content";
 import { FAQ_CATEGORIES, FAQ_PAGE_ITEMS } from "@/data/faqs";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "FAQs",
-  description:
-    "Frequently asked questions about TimeOut Tavern in La Crescent, MN: hours, location, online ordering, happy hour, private events, catering, and gift cards.",
-};
+export const metadata: Metadata = pageMetadata(PAGE_SEO.faq);
 
 function faqJsonLd() {
   return {
@@ -38,7 +35,7 @@ export default function FaqPage() {
         img={STORE.interiorMural}
         alt="TimeOut Tavern interior"
         eyebrow="FAQs"
-        title="Common questions"
+        title="FAQs"
         lead="Hours, ordering, parties, catering, and visiting TimeOut Tavern in La Crescent."
         actions={
           <>

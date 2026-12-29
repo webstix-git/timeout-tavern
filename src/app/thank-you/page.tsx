@@ -2,13 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { ROUTES, STORE } from "@/data/content";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Thank You",
-  description: "Thanks for reaching out to TimeOut Tavern. We will get back to you soon.",
-  robots: { index: false, follow: true },
-  alternates: { canonical: ROUTES.thankYou },
-};
+export const metadata: Metadata = pageMetadata(PAGE_SEO.thankYou);
 
 export default function ThankYouPage() {
   return (

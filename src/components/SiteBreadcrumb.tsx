@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import { NAV_GROUPS, NAV_LABELS, ROUTES, type RouteKey } from "@/data/content";
+import { SITE_URL } from "@/lib/seo";
 
 type Crumb = { href: string; label: string };
 
@@ -45,24 +47,38 @@ export default function SiteBreadcrumb() {
 
   if (!crumbs || crumbs.length < 2) return null;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.label,
+      item: crumb.href === "/" ? SITE_URL : `${SITE_URL}${crumb.href}`,
+    })),
+  };
+
   return (
-    <nav className="site-breadcrumb" aria-label="Breadcrumb">
-      <div className="wrap site-breadcrumb-inner">
-        <ol className="site-breadcrumb-list">
-          {crumbs.map((crumb, index) => {
-            const last = index === crumbs.length - 1;
-            return (
-              <li key={`${crumb.href}-${crumb.label}`} className="site-breadcrumb-item">
-                {last ? (
-                  <span aria-current="page">{crumb.label}</span>
-                ) : (
-                  <Link href={crumb.href}>{crumb.label}</Link>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </nav>
+    <>
+      <JsonLd data={jsonLd} />
+      <nav className="site-breadcrumb" aria-label="Breadcrumb">
+        <div className="wrap site-breadcrumb-inner">
+          <ol className="site-breadcrumb-list">
+            {crumbs.map((crumb, index) => {
+              const last = index === crumbs.length - 1;
+              return (
+                <li key={`${crumb.href}-${crumb.label}`} className="site-breadcrumb-item">
+                  {last ? (
+                    <span aria-current="page">{crumb.label}</span>
+                  ) : (
+                    <Link href={crumb.href}>{crumb.label}</Link>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </nav>
+    </>
   );
 }

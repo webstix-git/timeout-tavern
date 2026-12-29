@@ -86,7 +86,7 @@ function MenuSectionCard({ section }: { section: MenuSection }) {
             </div>
             {section.img ? (
               <div className="menu-card-strip">
-                <img src={section.img} alt="" loading="lazy" />
+                <img src={section.img} alt={`${section.title} at TimeOut Tavern`} loading="lazy" decoding="async" />
               </div>
             ) : null}
             {section.note ? <div className="menu-card-note">{section.note}</div> : null}
@@ -95,7 +95,7 @@ function MenuSectionCard({ section }: { section: MenuSection }) {
           <>
             {section.img ? (
               <div className="menu-card-strip">
-                <img src={section.img} alt="" loading="lazy" />
+                <img src={section.img} alt={`${section.title} at TimeOut Tavern`} loading="lazy" decoding="async" />
               </div>
             ) : null}
             {section.tag ? (
@@ -361,7 +361,7 @@ const DEFAULT_HERO: MenuViewHero = {
   eyebrow: "Served daily from 11 AM",
   title: "Lunch/Dinner Menu",
   lead:
-    "Award-winning wings, char-grilled burgers, flatbreads, homemade rolls and soup. Same menu for lunch and dinner — dine in, carry out or order online.",
+    "Award-winning wings, char-grilled burgers, flatbreads, homemade rolls and soup. Same menu for lunch and dinner. Dine in, carry out or order online.",
   img: "/assets/web/burger.jpg",
 };
 
@@ -553,7 +553,13 @@ export default function MenuView({ sections, hero, links }: MenuViewProps = {}) 
   return (
     <>
       <section className="page-hero about-hero menu-hero">
-        <img src={pageHero.img} alt="" className="page-hero-media" />
+        <img
+          src={pageHero.img}
+          alt={`${pageHero.title} at TimeOut Tavern`}
+          className="page-hero-media"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="page-hero-overlay" />
         <div className="wrap page-hero-copy">
           <div className="eyebrow about-hero-eyebrow">{pageHero.eyebrow}</div>
@@ -729,7 +735,7 @@ export default function MenuView({ sections, hero, links }: MenuViewProps = {}) 
               <div className="menu-closing-note">Ask your server about our dessert options</div>
               <Link href={ROUTES.drinks} className="menu-closing-drinks">
                 <span className="menu-closing-drinks-media" aria-hidden="true">
-                  <img src="/assets/web/bloody-bar.jpg" alt="" loading="lazy" />
+                  <img src="/assets/web/bloody-bar.jpg" alt="Weekend Bloody Mary bar" loading="lazy" decoding="async" />
                 </span>
                 <span className="menu-closing-drinks-copy">
                   <span className="menu-closing-drinks-eyebrow">From the bar</span>

@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { ADDRESS, AMENITIES, MAPS_URL, ORDER_URL, ROUTES, STORE } from "@/data/content";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata(PAGE_SEO.about);
 
 export default function AboutUsPage() {
   return (
@@ -33,6 +37,9 @@ export default function AboutUsPage() {
             <div className="about-actions">
               <Link className="btn btn-navy" href={ROUTES.about}>
                 Our Story
+              </Link>
+              <Link className="btn btn-outline" href={ROUTES.menu}>
+                View menu
               </Link>
               <a className="btn btn-green" href={ORDER_URL} target="_blank" rel="noreferrer">
                 Order online
@@ -114,7 +121,7 @@ export default function AboutUsPage() {
           <div className="about-amenity-grid">
             {AMENITIES.map((item) => (
               <article key={item.title} className="about-amenity">
-                <img src={item.img} alt="" loading="lazy" />
+                <img src={item.img} alt={item.title} loading="lazy" decoding="async" />
                 <div className="about-amenity-body">
                   <h3 className="display about-amenity-title">{item.title}</h3>
                   <p>{item.text}</p>
@@ -126,7 +133,13 @@ export default function AboutUsPage() {
       </section>
 
       <section className="about-cta-band">
-        <img className="about-cta-band-media" src="/assets/web/patio-wide.jpg" alt="" />
+        <img
+          className="about-cta-band-media"
+          src="/assets/web/patio-wide.jpg"
+          alt="TimeOut Tavern patio"
+          loading="lazy"
+          decoding="async"
+        />
         <div className="about-cta-band-shade" />
         <div className="wrap about-cta-inner">
           <div>

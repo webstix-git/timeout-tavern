@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import GiftCards from "@/components/GiftCards";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata(PAGE_SEO.gifts);
 
 export default function GiftsPage() {
   return (

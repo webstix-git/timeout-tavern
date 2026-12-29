@@ -16,6 +16,15 @@ const GATHERINGS = [
   { href: ROUTES.catering, label: NAV_LABELS.catering },
 ] as const;
 
+const TAVERN_LINKS = [
+  { href: ROUTES.aboutus, label: NAV_LABELS.aboutus },
+  { href: ROUTES.about, label: NAV_LABELS.about },
+  { href: ROUTES.gifts, label: NAV_LABELS.gifts },
+  { href: ROUTES.faq, label: NAV_LABELS.faq },
+  { href: ROUTES.reviews, label: NAV_LABELS.reviews },
+  { href: ROUTES.contact, label: NAV_LABELS.contact },
+] as const;
+
 export default function SiteFooter() {
   const pathname = usePathname();
   const hideCta = pathname === "/menu" || pathname === "/lunch" || pathname === "/dinner";
@@ -189,6 +198,15 @@ export default function SiteFooter() {
             <div className="footer-col">
               <div className="footer-label">Gatherings</div>
               {GATHERINGS.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="footer-col">
+              <div className="footer-label">The Tavern</div>
+              {TAVERN_LINKS.map((item) => (
                 <Link key={item.href} href={item.href}>
                   {item.label}
                 </Link>

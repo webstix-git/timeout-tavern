@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import PhoneIcon from "@/components/PhoneIcon";
-import { CATERING_ITEMS, CATERING_STEPS } from "@/data/content";
+import { CATERING_ITEMS, CATERING_STEPS, ROUTES } from "@/data/content";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata(PAGE_SEO.catering);
 
 export default function CateringPage() {
   return (
@@ -76,7 +80,7 @@ export default function CateringPage() {
               rolls, flatbreads and sides that fits your headcount.
             </p>
             <div className="ev-actions">
-              <Link className="btn btn-navy" href="/menu">
+              <Link className="btn btn-navy" href={ROUTES.menu}>
                 Browse the menu
               </Link>
               <Link className="btn btn-outline" href="/contact?inq=Catering">
@@ -92,6 +96,9 @@ export default function CateringPage() {
           className="ev-cta-band-media"
           src="/assets/hero-flatbread.jpg"
           alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
         />
         <div className="ev-cta-band-shade" />
         <div className="wrap ev-cta-band-inner">

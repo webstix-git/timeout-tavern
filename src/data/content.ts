@@ -76,6 +76,9 @@ export const ORDER_URL =
 export const GIFT_CARDS_URL =
   "https://order.toasttab.com/egiftcards/schmitty-s-timeout-tavern-444-n-chestnut-st";
 
+export const FORM_SUBMIT_URL =
+  "https://c--35090d08-71c8-4bb1-86cf-86e94c6a308a-prod.lovable.cloud/functions/v1/form-submit/15497c20-1941-46b9-adc0-fc7cf1a16a6d";
+
 export const ROUTES = {
   home: "/",
   aboutus: "/about",
@@ -140,7 +143,7 @@ export const NAV: { href: string; label: string }[] = NAV_GROUPS.flatMap((g) => 
   return g.kids.map((k) => ({ href: ROUTES[k], label: NAV_LABELS[k] }));
 });
 
-/** Lunch daypart — quicker plates from the full menu. */
+/** Lunch daypart: quicker plates from the full menu. */
 export const LUNCH_TITLES = [
   "Starters",
   "Rolls",
@@ -156,7 +159,7 @@ export const LUNCH_TITLES = [
 ];
 
 /**
- * Dinner daypart — evening plates from the full menu.
+ * Dinner daypart: evening plates from the full menu.
  * Shared with lunch: Starters, Rolls, Favorites, Burgers, Sauces, Kids, Sides.
  * Dinner-only: Wings, Flatbreads, BYO Pizza, Broasted.
  * Lunch-only (not here): Soup, Sandwiches, Wraps, Salads.
@@ -507,7 +510,7 @@ export const DRINKS: DrinkSection[] = [
   { eyebrow:'Grab a can', title:'Canned Cocktails & Seltzers', img:"/assets/web/cans-banner.jpg", text:'A cooler full of canned cocktails and seltzers, plus Spring Grove Sodas for the kids and designated drivers.', list:[], deal:'$1 off canned cocktails and seltzers on Mondays' },
 ];
 
-/** Questionnaire popular + signature dishes — interactive Signature Dishes section */
+/** Questionnaire popular + signature dishes: interactive Signature Dishes section */
 export type SignatureDish = {
   name: string;
   tag: string;
@@ -628,7 +631,7 @@ export const HIGHLIGHTS = [
   },
 ];
 
-/** Questionnaire atmosphere pillars — Tavern Experience carousel */
+/** Questionnaire atmosphere pillars: Tavern Experience carousel */
 export const EXPERIENCES = [
   {
     when: "Game days",
@@ -697,7 +700,7 @@ export const STORE = {
   patioVolleyball: "/assets/web/store/patio-volleyball.jpg",
 } as const;
 
-/** Homepage bar showcase — after Tavern Experience */
+/** Homepage bar showcase, after Tavern Experience */
 export const BAR_DRINKS = [
   {
     eyebrow: "Saturdays & Sundays · 11 AM–2 PM",

@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import PageHero from "@/components/PageHero";
 import PhoneIcon from "@/components/PhoneIcon";
-import { ADDRESS, MAPS_EMBED_URL, MAPS_URL, ORDER_URL, STORE } from "@/data/content";
+import { ADDRESS, MAPS_EMBED_URL, MAPS_URL, ORDER_URL, ROUTES, STORE } from "@/data/content";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata(PAGE_SEO.contact);
 
 export default function ContactPage() {
   return (
@@ -22,6 +27,9 @@ export default function ContactPage() {
             <a className="btn btn-ghost" href={ORDER_URL} target="_blank" rel="noreferrer">
               Order online
             </a>
+            <Link className="btn btn-ghost" href={ROUTES.menu}>
+              View menu
+            </Link>
           </>
         }
       />

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import SpecialsDayGrid from "@/components/SpecialsDayGrid";
@@ -7,6 +8,9 @@ import {
   ROUTES,
   SPECIALS_FLATBREADS,
 } from "@/data/content";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata(PAGE_SEO.specials);
 
 export default function SpecialsPage() {
   return (

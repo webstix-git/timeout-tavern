@@ -20,13 +20,9 @@ import {
   SERVICE_INDEX_META,
   VISIT_FACTS,
 } from "@/data/serviceIndex";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Service Index",
-  description:
-    "Menus, drinks, happy hour, private events, catering, sports, and how to visit Schmitty’s TimeOut Tavern in La Crescent, MN. Open every day at 11 AM.",
-  robots: { index: true, follow: true },
-};
+export const metadata: Metadata = pageMetadata(PAGE_SEO.serviceIndex);
 
 function jsonLd() {
   return {
@@ -96,7 +92,7 @@ function jsonLd() {
 }
 
 function plainDashes(text: string) {
-  return text.replace(/[–—]/g, "-");
+  return text.replace(/[–-]/g, "-");
 }
 
 function RowArrow() {

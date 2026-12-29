@@ -1,4 +1,4 @@
-# TimeOut Tavern Website (v1) — Next.js
+# TimeOut Tavern Website (v1) - Next.js
 
 Next.js conversion of **TimeOut Tavern Website v1**, with all images and fonts stored locally under `public/` (no remote image hosts).
 
@@ -14,11 +14,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Structure
 
-- `src/app/` — App Router pages (Home, Menu, Drinks, Specials, Events, Catering, About, Gift Cards, Contact)
-- `src/components/` — Header, footer, menu, contact, gift card UI
-- `src/data/content.ts` — Menu, drinks, specials, and site copy
-- `public/assets/` — Local JPG images (hero, food, logos, printable menus)
-- `public/fonts/` — Local Antonio & Figtree WOFF2 fonts
+- `src/app/` - App Router pages (Home, Menu, Drinks, Specials, Events, Catering, About, Gift Cards, Contact)
+- `src/components/` - Header, footer, menu, contact, gift card UI
+- `src/data/content.ts` - Menu, drinks, specials, and site copy
+- `public/assets/` - Local JPG images (hero, food, logos, printable menus)
+- `public/fonts/` - Local Antonio & Figtree WOFF2 fonts
 
 ## Notes
 

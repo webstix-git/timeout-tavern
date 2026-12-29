@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import { DINING_PATHS, DINING_USES, ORDER_URL, STORE } from "@/data/content";
+import { DINING_PATHS, DINING_USES, ORDER_URL, ROUTES, STORE } from "@/data/content";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata(PAGE_SEO.dining);
 
 export default function DiningPage() {
   return (
@@ -87,6 +91,12 @@ export default function DiningPage() {
             <div className="ev-cta-actions">
               <Link className="btn btn-green" href="/contact?inq=Private%20Event">
                 Send a request
+              </Link>
+              <Link className="btn btn-ghost" href={ROUTES.backroomParty}>
+                Private backroom party
+              </Link>
+              <Link className="btn btn-ghost" href={ROUTES.menu}>
+                View menu
               </Link>
               <a className="btn btn-ghost" href={ORDER_URL} target="_blank" rel="noreferrer">
                 Order online

@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import { EVENT_TYPES, ORDER_URL } from "@/data/content";
+import { EVENT_TYPES, ORDER_URL, ROUTES } from "@/data/content";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata(PAGE_SEO.backroom);
 
 export default function PrivateBackroomPartyPage() {
   return (
@@ -80,6 +84,8 @@ export default function PrivateBackroomPartyPage() {
           alt=""
           aria-hidden="true"
           className="ev-cta-band-media"
+          loading="lazy"
+          decoding="async"
         />
         <div className="ev-cta-band-shade" />
         <div className="wrap ev-cta-band-inner">
@@ -95,6 +101,12 @@ export default function PrivateBackroomPartyPage() {
             <div className="ev-cta-actions">
               <Link className="btn btn-green" href="/contact?inq=Private%20Backroom%20Party">
                 Inquire about the backroom
+              </Link>
+              <Link className="btn btn-ghost" href={ROUTES.dining}>
+                Private dining rooms
+              </Link>
+              <Link className="btn btn-ghost" href={ROUTES.catering}>
+                Large group take out
               </Link>
               <a className="btn btn-ghost" href={ORDER_URL} target="_blank" rel="noreferrer">
                 Order group food online

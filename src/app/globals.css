@@ -48,7 +48,7 @@
   --white: #ffffff;
   --soft: #dfe2f2;
   --max: 1280px;
-  /* Section type scale (Signature Dishes) — not used on hero */
+  /* Section type scale (Signature Dishes) - not used on hero */
   --section-title: clamp(40px, 5vw, 64px);
   --section-lead: 18px;
   --section-eyebrow: 13px;
@@ -260,7 +260,7 @@ img {
 }
 
 /* Keep utility + header in front while scrolling (must not sit under an
-   overflow ancestor — that is why sticky failed when clip was on html/body). */
+   overflow ancestor - that is why sticky failed when clip was on html/body). */
 .site-top {
   position: sticky;
   top: 0;
@@ -1512,7 +1512,7 @@ img {
   align-items: center;
 }
 
-/* Match Antonio cap height — SVG clock face sits inset in the viewBox */
+/* Match Antonio cap height - SVG clock face sits inset in the viewBox */
 .weekly-feature-big.is-time .weekly-time-icon {
   width: 22px;
   height: 22px;
@@ -2721,7 +2721,7 @@ a.about-fact-value:hover {
   text-wrap: pretty;
 }
 
-/* —— Drinks page —— */
+/* -- Drinks page -- */
 .drinks-page {
   background: var(--cream);
 }
@@ -3598,7 +3598,7 @@ a.about-fact-value:hover {
   }
 }
 
-/* —— Events & Catering —— */
+/* -- Events & Catering -- */
 .events-catering {
   background: var(--white);
   padding: 88px 0 96px;
@@ -5243,7 +5243,7 @@ a.about-fact-value:hover {
   padding: 24px;
 }
 
-/* —— Happy Hour / Specials page —— */
+/* -- Happy Hour / Specials page -- */
 .hh-page {
   background: var(--cream);
 }
@@ -5603,7 +5603,7 @@ a.about-fact-value:hover {
   background: var(--white);
 }
 
-/* —— Contact —— */
+/* -- Contact -- */
 .contact-section {
   background: var(--cream);
   padding: 96px 0 104px;
@@ -5867,7 +5867,7 @@ a.contact-info-item:hover .contact-info-icon {
   cursor: progress;
 }
 
-/* —— Thank you —— */
+/* -- Thank you -- */
 .page-hero.thank-you-hero {
   min-height: 0;
   padding: 64px 0 40px;
@@ -6073,7 +6073,7 @@ a.contact-info-item:hover .contact-info-icon {
   }
 }
 
-/* ——— Home-1 strategy reference page ——— */
+/* --- Home-1 strategy reference page --- */
 .home1-hero {
   position: relative;
   min-height: 680px;
@@ -6287,7 +6287,7 @@ a.contact-info-item:hover .contact-info-icon {
   font-weight: 700;
 }
 
-/* —— Tavern Experience (horizontal strip + weekly rhythm) —— */
+/* -- Tavern Experience (horizontal strip + weekly rhythm) -- */
 .tav-exp {
   position: relative;
   background: #0a0a0a;
@@ -6961,7 +6961,7 @@ a.contact-info-item:hover .contact-info-icon {
   }
 }
 
-/* —— Bar / Drinks (after Tavern Experience) —— */
+/* -- Bar / Drinks (after Tavern Experience) -- */
 .bar-drinks {
   background: #e8e7e2;
   color: var(--ink);
@@ -7108,7 +7108,7 @@ a.contact-info-item:hover .contact-info-icon {
   }
 }
 
-/* —— Why Tavern differentiator (between Signature & Experience) —— */
+/* -- Why Tavern differentiator (between Signature & Experience) -- */
 .why-tavern {
   position: relative;
   background:
@@ -7310,7 +7310,7 @@ a.contact-info-item:hover .contact-info-icon {
   }
 }
 
-/* —— Signature Dishes (full page scroll, sticky right image) —— */
+/* -- Signature Dishes (full page scroll, sticky right image) -- */
 .sig-dishes {
   position: relative;
   background:
@@ -8227,7 +8227,7 @@ a.contact-info-item:hover .contact-info-icon {
   }
 }
 
-/* —— Events hub pages (events, dining, corporate, catering) —— */
+/* -- Events hub pages (events, dining, corporate, catering) -- */
 .ev-section {
   padding: 96px 0 104px;
 }
@@ -8620,7 +8620,7 @@ a.contact-info-item:hover .contact-info-icon {
   }
 }
 
-/* —— Utility pages (sitemap, policies, service index, 404) —— */
+/* -- Utility pages (sitemap, policies, service index, 404) -- */
 .util-page {
   background: var(--cream);
 }
@@ -8860,7 +8860,7 @@ a.contact-info-item:hover .contact-info-icon {
   }
 }
 
-/* —— Service Index (simple essentials-style lists) —— */
+/* -- Service Index (simple essentials-style lists) -- */
 .air-page {
   background: var(--cream);
 }
@@ -9113,7 +9113,7 @@ a.contact-info-item:hover .contact-info-icon {
   }
 }
 
-/* —— Google Reviews —— */
+/* -- Google Reviews -- */
 .gr-section {
   padding: 96px 0 104px;
   background: var(--white);
@@ -9339,7 +9339,7 @@ a.contact-info-item:hover .contact-info-icon {
   min-height: 220px;
 }
 
-/* —— FAQ page —— */
+/* -- FAQ page -- */
 .faq-page-body .faq-section {
   padding: 48px 0 56px;
   background: var(--cream);
@@ -9435,7 +9435,16 @@ a.contact-info-item:hover .contact-info-icon {
   border-color: var(--white);
 }
 
-/* —— FAQs —— */
+.faq-more-wrap {
+  padding: 0 24px 48px;
+  text-align: center;
+}
+
+.faq-more-link {
+  font-weight: 700;
+}
+
+/* FAQs */
 .faq-section {
   padding: 96px 0 104px;
   background: var(--cream);
@@ -9639,7 +9648,7 @@ a.contact-info-item:hover .contact-info-icon {
   }
 }
 
-/* —— Responsive spacing and alignment —— */
+/* -- Responsive spacing and alignment -- */
 .btn {
   text-align: center;
 }

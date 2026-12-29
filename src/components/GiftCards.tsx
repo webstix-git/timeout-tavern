@@ -37,7 +37,7 @@ export default function GiftCards() {
           >
             <img
               src={IMAGES.logoCircle}
-              alt=""
+              alt="TimeOut Tavern logo"
               style={{
                 width: "100%",
                 height: "100%",
@@ -63,9 +63,9 @@ export default function GiftCards() {
 
       <div>
         <div className="eyebrow">The easy gift</div>
-        <h1 className="display" style={{ color: "var(--blue)", fontSize: "var(--section-title)", margin: "14px 0 0" }}>
+        <h2 className="display" style={{ color: "var(--blue)", fontSize: "var(--section-title)", margin: "14px 0 0" }}>
           Gift Cards
-        </h1>
+        </h2>
         <p style={{ fontSize: 18, color: "var(--body)", margin: "20px 0 0" }}>
           Good for food and drinks, dine-in or carry-out. Pick an amount and check out online.
         </p>

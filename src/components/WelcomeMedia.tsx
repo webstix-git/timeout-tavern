@@ -5,6 +5,8 @@ export default function WelcomeMedia() {
         className="welcome-media-main"
         src="/assets/web/store/patio-volleyball.jpg"
         alt="Time Out Tavern patio overlooking the sand volleyball court"
+        loading="lazy"
+        decoding="async"
       />
     </div>
   );

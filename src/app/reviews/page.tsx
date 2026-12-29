@@ -3,12 +3,9 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { STORE } from "@/data/content";
 import { GOOGLE_REVIEWS, PAGE_GOOGLE_REVIEWS } from "@/data/reviews";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Google Reviews",
-  description:
-    "Read real Google reviews from guests at TimeOut Tavern in La Crescent, MN — food, service, wings, and atmosphere.",
-};
+export const metadata: Metadata = pageMetadata(PAGE_SEO.reviews);
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -61,7 +58,7 @@ export default function ReviewsPage() {
         alt="TimeOut Tavern exterior"
         eyebrow="From Google"
         title="Google reviews"
-        lead={`Real guest feedback from our Google Business Profile — ${GOOGLE_REVIEWS.rating.toFixed(1)} stars from ${GOOGLE_REVIEWS.count} reviews.`}
+        lead={`Real guest feedback from our Google Business Profile: ${GOOGLE_REVIEWS.rating.toFixed(1)} stars from ${GOOGLE_REVIEWS.count} reviews.`}
       />
 
       <section className="gr-section gr-page-section" aria-labelledby="reviews-page-title">
@@ -73,7 +70,7 @@ export default function ReviewsPage() {
                 Recent 5-star reviews
               </h2>
               <p className="gr-lead">
-                Exactly as guests posted — written comments first, followed by star ratings.
+                Exactly as guests posted, with written comments first, followed by star ratings.
               </p>
             </div>
 

@@ -90,6 +90,8 @@ export default function DrinksPageView() {
           className="drinks-hero2-media"
           src="/assets/web/bloody-bar.jpg"
           alt="Weekend Bloody Mary bar at TimeOut Tavern"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="drinks-hero2-shade" />
         <div className="wrap drinks-hero2-inner">
@@ -107,6 +109,9 @@ export default function DrinksPageView() {
               <a className="btn btn-ghost drinks-hero-ghost" href="#drink-deals">
                 Weekly drink deals
               </a>
+              <Link className="btn btn-ghost drinks-hero-ghost" href={ROUTES.menu}>
+                View menu
+              </Link>
             </div>
           </div>
         </div>
@@ -119,10 +124,10 @@ export default function DrinksPageView() {
           <div className="drinks-bloody-card">
             <div className="drinks-bloody-media" aria-hidden="true">
               <div className="drinks-bloody-collage">
-                <img src="/assets/web/bloody-purple.jpg" alt="" />
+                <img src="/assets/web/bloody-purple.jpg" alt="Purple Bloody Mary at TimeOut Tavern" loading="lazy" decoding="async" />
                 <div className="drinks-bloody-stack">
-                  <img src="/assets/web/bloody-blue.jpg" alt="" />
-                  <img src="/assets/web/bloody-pickle.jpg" alt="" />
+                  <img src="/assets/web/bloody-blue.jpg" alt="Blue Bloody Mary at TimeOut Tavern" loading="lazy" decoding="async" />
+                  <img src="/assets/web/bloody-pickle.jpg" alt="Bloody Mary with pickle garnish" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>

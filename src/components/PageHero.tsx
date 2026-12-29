@@ -23,7 +23,13 @@ export default function PageHero({
   return (
     <>
       <section className={`page-hero about-hero${className ? ` ${className}` : ""}`}>
-        <img src={img} alt={alt} className="page-hero-media" />
+        <img
+          src={img}
+          alt={alt}
+          className="page-hero-media"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="page-hero-overlay" />
         <div className="wrap page-hero-copy">
           {eyebrow ? <div className="eyebrow about-hero-eyebrow">{eyebrow}</div> : null}

@@ -3,12 +3,9 @@ import IndexGroups from "@/components/IndexGroups";
 import PageHero from "@/components/PageHero";
 import { STORE } from "@/data/content";
 import { SITEMAP_GROUPS } from "@/data/siteIndex";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sitemap",
-  description:
-    "A full list of every page on the TimeOut Tavern website — menus, gatherings, about, contact, and more.",
-};
+export const metadata: Metadata = pageMetadata(PAGE_SEO.sitemap);
 
 export default function SitemapPage() {
   return (

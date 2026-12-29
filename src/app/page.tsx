@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import BarDrinks from "@/components/BarDrinks";
 import EventsCatering from "@/components/EventsCatering";
@@ -18,6 +19,21 @@ import {
 } from "@/data/content";
 import { HOME_FAQS } from "@/data/faqs";
 import { GOOGLE_REVIEWS } from "@/data/reviews";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  ...PAGE_SEO.home,
+  absoluteTitle: true,
+});
+
+const GALLERY_ALTS = [
+  "Guests enjoying food and drinks at TimeOut Tavern",
+  "Game-day crowd inside TimeOut Tavern",
+  "Patio gathering at TimeOut Tavern",
+  "Friends at the bar at TimeOut Tavern",
+  "Sports night atmosphere at TimeOut Tavern",
+  "Weekend crowd at TimeOut Tavern",
+];
 
 function HeroGoogleMark() {
   return (
@@ -66,7 +82,12 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <img src={HERO.burger} alt="" />
+        <img
+          src={HERO.burger}
+          alt="Char-grilled burger at TimeOut Tavern in La Crescent"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="shade" />
         <div className="wrap content">
           <div className="badge">Local bar &amp; grill · Est. 2014</div>
@@ -83,6 +104,9 @@ export default function HomePage() {
             <a className="btn btn-green" href={ORDER_URL} target="_blank" rel="noreferrer">
               Order Online
             </a>
+            <Link className="btn btn-ghost" href={ROUTES.menu}>
+              View Menu
+            </Link>
             <a className="btn btn-ghost" href="tel:5078954239">
               <PhoneIcon className="btn-icon" />
               507-895-4239
@@ -145,7 +169,7 @@ export default function HomePage() {
                   <p>{item.text}</p>
                 </div>
                 <div className="why-tavern-thumb">
-                  <img src={item.img} alt={item.alt} loading="lazy" />
+                  <img src={item.img} alt={item.alt} loading="lazy" decoding="async" />
                 </div>
               </article>
             ))}
@@ -168,8 +192,14 @@ export default function HomePage() {
             entertaining for everyone.
           </p>
           <div className="welcome-split-actions">
-            <Link className="btn btn-navy" href="/our-story">
+            <Link className="btn btn-navy" href={ROUTES.about}>
               Our Story
+            </Link>
+            <Link className="btn btn-outline" href={ROUTES.aboutus}>
+              About Us
+            </Link>
+            <Link className="btn btn-outline" href={ROUTES.menu}>
+              View Menu
             </Link>
           </div>
         </div>
@@ -190,13 +220,24 @@ export default function HomePage() {
         align="center"
         alwaysOpen
       />
+      <div className="wrap faq-more-wrap">
+        <Link className="faq-more-link" href={ROUTES.faq}>
+          See all FAQs
+        </Link>
+      </div>
 
       <section id="getschmittfaced" className="section schmittfaced">
         <div className="wrap">
           <h2 className="display schmittfaced-title">#getschmittfaced</h2>
           <div className="schmittfaced-grid">
-            {GALLERY.map((src) => (
-              <img key={src} src={src} alt="" />
+            {GALLERY.map((src, index) => (
+              <img
+                key={src}
+                src={src}
+                alt={GALLERY_ALTS[index] ?? "TimeOut Tavern atmosphere"}
+                loading="lazy"
+                decoding="async"
+              />
             ))}
           </div>
           <div className="schmittfaced-follow">

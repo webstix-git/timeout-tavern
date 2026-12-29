@@ -11,7 +11,7 @@ export type IndexGroup = {
   links: IndexLink[];
 };
 
-/** Main site pages only — used by Sitemap and 404 (no policies/tools). */
+/** Main site pages only, used by Sitemap and 404 (no policies/tools). */
 export const SITEMAP_GROUPS: IndexGroup[] = [
   {
     title: "Pages",
@@ -53,7 +53,7 @@ export const SERVICE_INDEX_GROUPS: IndexGroup[] = [
       {
         label: NAV_LABELS.menu,
         href: ROUTES.menu,
-        blurb: "The same lunch and dinner menu — wings, flatbreads, burgers, broasted chicken and more.",
+        blurb: "The same lunch and dinner menu: wings, flatbreads, burgers, broasted chicken and more.",
       },
       {
         label: NAV_LABELS.drinks,

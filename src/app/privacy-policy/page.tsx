@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { ROUTES, STORE } from "@/data/content";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "How Schmitty’s TimeOut Tavern collects, uses, and protects the information you share when you visit or contact us.",
-};
+export const metadata: Metadata = pageMetadata(PAGE_SEO.privacy);
 
 export default function PrivacyPolicyPage() {
   return (

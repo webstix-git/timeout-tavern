@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { ROUTES, STORE } from "@/data/content";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "AI Policy",
-  description:
-    "How Schmitty’s TimeOut Tavern uses (and doesn’t use) artificial intelligence on our website and in our operations.",
-};
+export const metadata: Metadata = pageMetadata(PAGE_SEO.aiPolicy);
 
 export default function AiPolicyPage() {
   return (
@@ -32,7 +29,7 @@ export default function AiPolicyPage() {
 
             <h2>A real person answers</h2>
             <p>
-              When you call us or send a message, a real member of our team follows up — not a bot
+              When you call us or send a message, a real member of our team follows up, not a bot
               and not an automated agent designed to keep you waiting. Questions about the menu,
               events, catering, or a night out deserve a human who knows the tavern.
             </p>

@@ -102,7 +102,7 @@ export default function WeeklySpecials() {
 
         <div className="weekly-feature">
           <div className="weekly-feature-media">
-            <img src={cur.img} alt={`${cur.day} special`} />
+            <img src={cur.img} alt={`${cur.day} special`} decoding="async" />
             <div className="weekly-feature-shade" />
             <div className={`weekly-feature-badge${isToday ? " is-today" : ""}`}>
               <span className="weekly-feature-badge-dot" />
@@ -181,7 +181,7 @@ export default function WeeklySpecials() {
                 onClick={() => setSel(d.key)}
                 aria-label={d.day}
               >
-                <img src={d.img} alt="" />
+                <img src={d.img} alt={`${d.day} specials`} loading="lazy" decoding="async" />
                 <span className="weekly-rest-shade" />
                 {isTodayCard ? <span className="weekly-rest-today">Today</span> : null}
                 <span className="display weekly-rest-day">{d.short}</span>

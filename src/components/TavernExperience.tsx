@@ -49,7 +49,7 @@ export default function TavernExperience() {
   return (
     <section className="tav-exp">
       <div className="tav-exp-bg" aria-hidden="true">
-        <img src="/assets/web/experience-patio.jpg" alt="" />
+        <img src="/assets/web/experience-patio.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div className="tav-exp-bg-shade" />
       </div>
       <div className="wrap tav-exp-top">

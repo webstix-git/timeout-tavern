@@ -1,9 +1,9 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import PhoneIcon from "@/components/PhoneIcon";
-import { ROUTES } from "@/data/content";
+import { FORM_SUBMIT_URL, ROUTES } from "@/data/content";
 
 const SERVICES = [
   "General",
@@ -81,7 +81,8 @@ export default function ContactForm() {
     missing: [],
     invalid: [],
   });
-  const [sending, startSending] = useTransition();
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     setService(start);
@@ -115,6 +116,7 @@ export default function ContactForm() {
     errors.invalid.length
       ? `Please enter a valid ${listLabels(errors.invalid.map((f) => f.label))}`
       : "",
+    submitError,
   ].filter(Boolean);
 
   const fieldState = (name: string) =>
@@ -122,20 +124,53 @@ export default function ContactForm() {
       ? { "aria-invalid": true, "aria-describedby": "contact-form-error" }
       : {};
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (sending) return;
     const form = e.currentTarget;
     const result = validate(form);
     setAttempted(true);
     setErrors(result);
+    setSubmitError("");
     if (result.missing.length || result.invalid.length) {
       setAttempt((n) => n + 1);
       return;
     }
-    startSending(() => {
-      router.push(ROUTES.thankYou);
-    });
+
+    const payload = Object.fromEntries(
+      [...new FormData(form).entries()].map(([key, value]) => [key, String(value).trim()]),
+    );
+
+    setSending(true);
+    try {
+      const response = await fetch(FORM_SUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const body = (await response.json().catch(() => null)) as
+        | { success?: boolean; error?: string; redirect_url?: string }
+        | null;
+
+      if (!response.ok || body?.success === false) {
+        throw new Error(body?.error || "Unable to send your message. Please try again or call us.");
+      }
+
+      const redirect =
+        body?.redirect_url && body.redirect_url.startsWith("/")
+          ? body.redirect_url
+          : ROUTES.thankYou;
+      router.push(redirect);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Unable to send your message. Please try again or call us.",
+      );
+      setAttempt((n) => n + 1);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (

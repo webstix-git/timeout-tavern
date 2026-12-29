@@ -17,12 +17,12 @@ export default function SpecialsDayGrid() {
         return (
           <article key={sp.day} className={`hh-card${isToday ? " is-today" : ""}`}>
             <div className="hh-card-media">
-              <img src={sp.img} alt={`${sp.title} specials`} />
+              <img src={sp.img} alt={`${sp.title} specials`} loading="lazy" decoding="async" />
               {isToday ? <span className="hh-card-badge">Today&apos;s offer</span> : null}
             </div>
             <div className="hh-card-body">
               <div className="hh-card-heading">
-                <h2 className="display hh-card-title">{sp.title}</h2>
+                <h3 className="display hh-card-title">{sp.title}</h3>
                 {isToday ? <span className="hh-card-today-pill">Today</span> : null}
               </div>
               <ul className="hh-card-list">

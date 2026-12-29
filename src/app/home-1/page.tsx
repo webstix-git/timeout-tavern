@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PhoneIcon from "@/components/PhoneIcon";
+import { PAGE_SEO, pageMetadata } from "@/lib/seo";
 import SignatureDishes from "@/components/SignatureDishes";
 import TavernExperience from "@/components/TavernExperience";
 import WeeklySpecials from "@/components/WeeklySpecials";
@@ -31,6 +33,8 @@ const LIFESTYLE = {
   peachVolleyball: "/assets/web/lifestyle/busch-peach-volleyball.jpg",
   appleVolleyball: "/assets/web/lifestyle/busch-apple-volleyball.jpg",
 } as const;
+
+export const metadata: Metadata = pageMetadata(PAGE_SEO.home1);
 
 const DRINK_SHOWCASE = [
   {
@@ -90,9 +94,14 @@ const AWARDS = [
 export default function HomeOnePage() {
   return (
     <div className="home1">
-      {/* 01 — Hero */}
+      {/* 01: Hero */}
       <section className="home1-hero">
-        <img src={HERO.burger} alt="" />
+        <img
+          src={HERO.burger}
+          alt="Char-grilled burger at TimeOut Tavern"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="home1-hero-shade" />
         <div className="wrap home1-hero-content">
           <div className="home1-hero-badge">La Crescent, MN · Open daily at 11 AM</div>
@@ -119,7 +128,7 @@ export default function HomeOnePage() {
         </div>
       </section>
 
-      {/* 02 — Quick actions */}
+      {/* 02 - Quick actions */}
       <section className="home1-actions">
         <div className="wrap home1-actions-grid">
           {QUICK_ACTIONS.map((action) =>
@@ -144,16 +153,16 @@ export default function HomeOnePage() {
         </div>
       </section>
 
-      {/* 03 — Weekly specials */}
+      {/* 03 - Weekly specials */}
       <WeeklySpecials />
 
-      {/* 04 — Signature dishes */}
+      {/* 04 - Signature dishes */}
       <SignatureDishes />
 
-      {/* 05 — Tavern experience */}
+      {/* 05 - Tavern experience */}
       <TavernExperience />
 
-      {/* 06 — Drinks & bar */}
+      {/* 06 - Drinks & bar */}
       <section className="home1-drinks">
         <div className="wrap">
           <div className="home1-drinks-head">
@@ -218,9 +227,9 @@ export default function HomeOnePage() {
         </div>
       </section>
 
-      {/* 07 — Online ordering */}
+      {/* 07 - Online ordering */}
       <section className="home1-order">
-        <img src={HERO.flatbread} alt="" />
+        <img src={HERO.flatbread} alt="Flatbread at TimeOut Tavern" loading="lazy" decoding="async" />
         <div className="home1-order-shade" />
         <div className="wrap home1-order-content">
           <div className="eyebrow" style={{ color: "var(--lime)" }}>
@@ -237,7 +246,7 @@ export default function HomeOnePage() {
         </div>
       </section>
 
-      {/* 08 — Events & catering */}
+      {/* 08 - Events & catering */}
       <section className="home1-section">
         <div className="wrap">
           <div className="home1-section-head home1-section-head-wide">
@@ -269,7 +278,7 @@ export default function HomeOnePage() {
         </div>
       </section>
 
-      {/* 09 — Awards & community */}
+      {/* 09 - Awards & community */}
       <section className="home1-awards">
         <div className="wrap">
           <div className="home1-section-head">
@@ -293,7 +302,7 @@ export default function HomeOnePage() {
         </div>
       </section>
 
-      {/* 10 — About */}
+      {/* 10 - About */}
       <section className="home1-about">
         <div className="wrap home1-about-grid">
           <div>
@@ -320,7 +329,7 @@ export default function HomeOnePage() {
         </div>
       </section>
 
-      {/* 11 — Location */}
+      {/* 11 - Location */}
       <section className="home1-visit">
         <div className="wrap home1-visit-grid">
           <div>
